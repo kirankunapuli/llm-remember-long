@@ -177,7 +177,7 @@ class Memory:
             row = self.project(db)[record_id]
             if self._stale(db, row, known_at):
                 self.append(db, "refusal", {"id": record_id, "reason": STALE_VIEW})
-                return {"accepted": False, "reason": refusal}
+                return {"accepted": False, "reason": STALE_VIEW}
             if row["kind"] != "instruction" or row.get("superseded_by"):
                 return self._supersede(db, record_id, statement, reason, False, provenance, None, known_at)
             if not statement.strip() or not reason.strip() or not all(

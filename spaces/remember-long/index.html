@@ -1,40 +1,315 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Remember Long | Kiran Kunapuli</title>
-<link rel="stylesheet" href="style.css">
-<script defer src="theme.js"></script>
-<script defer src="lab.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An append-only memory for a customer-facing assistant: bi-temporal records, a deterministic gate outside the model, and a measurement of what compaction costs.">
+  <title>Remember Long | Kiran Kunapuli</title>
+  <script>
+    try {
+      const saved = localStorage.getItem("remember-long-theme");
+      if (saved === "light" || saved === "dark") document.documentElement.dataset.theme = saved;
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script src="lab.js" defer></script>
 </head>
 <body>
-<header class="site-header wrap"><strong>Remember Long</strong><nav><a href="#replay">Replay</a> · <a href="#history">History</a> · <a href="#method">Method</a></nav><button id="theme">Dark mode</button></header>
-<main class="wrap">
-<header class="paper-intro">
-<h1>Remembering a customer’s instruction</h1>
-<p class="author">Kiran Kunapuli · Independent engineering project</p>
-<p>A customer returns after 15 days and asks to change a decision. A SQLite event log keeps the original quote and reason, and a deterministic policy gate decides who can replace the record.</p>
-<div class="grid" id="metrics" aria-live="polite"></div>
-</header>
-<section id="replay">
-<h2>Replay a returning request</h2>
-<div class="controls"><label>Scenario<select id="scenario"></select></label><button id="return" disabled>Return after 15 days</button></div>
-<p id="message" aria-live="polite"></p>
-<div class="grid" id="modes" aria-live="polite"></div>
-</section>
-<section id="history">
-<h2>What was effective on that day?</h2>
-<label>Days after initial instruction <input id="day" type="range" min="0" max="21" value="0"> <output id="date" for="day"></output></label>
-<pre id="record"></pre>
-</section>
-<section id="method">
-<h2>How the replay works</h2>
-<p>The harness runs 20 scripted cases in four storage modes. It tests customer instructions, consent, policy holds and eligibility. SQLite projects effective state from immutable events. The gate reads the log and requires confirmation before replacing a customer instruction.</p>
-<p>The handoff carries a quote and reason that can be surfaced for verification. The checkpoint can verify the original record and recover the next task step. The stale-view column is a second agent holding a view recorded before the first agent's update: it sees the old instruction, which is correct, and is refused when it tries to write from it, which is the control.</p>
-<p>The statement-only compaction control drops reasons and provenance. Its decision changes are scored against the event-log path. The scenarios and decisions are synthetic and deterministic.</p>
-</section>
-</main>
-<footer class="wrap"><a href="replay.json">Inspect the generated replay JSON</a></footer>
+  <a href="#main" class="skip">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="brand" href="#main">Remember Long · agent memory</a>
+    <nav aria-label="Page">
+      <a href="#brief">Brief</a>
+      <a href="#replay">Replay</a>
+      <a href="#point">Point in time</a>
+      <a href="#gate">The gate</a>
+      <a href="#agents">Two agents</a>
+      <a href="#results">Results</a>
+      <a href="#jobs">Role map</a>
+      <a href="#rebuild">Rebuild</a>
+    </nav>
+    <button id="theme" class="theme" type="button" hidden>
+      <span id="theme-icon" aria-hidden="true"></span> <span id="theme-label"></span>
+    </button>
+  </header>
+
+  <main class="wrap" id="main" tabindex="-1">
+    <header class="paper-intro">
+      <h1>Remembering a customer's instruction</h1>
+      <p class="author">Kiran Kunapuli · Independent engineering project</p>
+      <p>A customer says "debit on the 7th, my salary lands on the 5th". Fifteen days later they
+        come back and say "debit on the 3rd, I changed jobs". Both statements are true about the
+        customer. Only one of them is in force.</p>
+      <p>This is a local MCP server over an append-only SQLite log. The model proposes; a
+        deterministic gate decides. Nothing in the log can be edited, and every answer about the
+        state of a customer is a projection rebuilt from it.</p>
+      <div class="stats" role="list">
+        <div class="stat" role="listitem"><b>10/10</b><span>Supersedable changes blocked by the gate where the record could not be replaced</span></div>
+        <div class="stat" role="listitem"><b>40/40</b><span>Decisions changed by statement-only compaction, against the log path</span></div>
+        <div class="stat" role="listitem"><b>0</b><span>Fabricated citations across 80 replays</span></div>
+        <div class="stat" role="listitem"><b>5</b><span>Memory abilities scored separately, not averaged</span></div>
+      </div>
+    </header>
+
+    <section class="section technical" id="brief" aria-labelledby="brief-title">
+      <div class="section-heading">
+        <h2 id="brief-title">The experiment</h2>
+        <p>Memory is a record of decisions, not a summary of a conversation.</p>
+      </div>
+      <p><strong>Most agent memory stores the last plausible sentence.</strong> That works until the
+        customer changes their mind and the reason matters, or until a regulator asks why a hold was
+        lifted. A summary cannot answer either question, because summarising is exactly the operation
+        that drops the reason.</p>
+      <figure class="diagram">
+        <figcaption>One write, from message to audit trail</figcaption>
+        <ol class="flow">
+          <li><b>Record</b><span>Statement, reason, quote, session, message, timestamp</span></li>
+          <li><b>Project</b><span>Replay events up to a watermark into current state</span></li>
+          <li><b>Gate</b><span>Deterministic rules decide, outside the model</span></li>
+          <li><b>Write</b><span>Append a supersession event, never an update</span></li>
+          <li><b>Audit</b><span>Timeline keeps refusals as well as changes</span></li>
+        </ol>
+      </figure>
+
+      <h3>Why the log and not the current row</h3>
+      <p>An update destroys the previous value and the reason for it. An append keeps both, so the
+        agent can answer "what did I believe on the 10th, and why" without a separate audit table
+        maintained by hand. The SQLite triggers refuse any <code>UPDATE</code> or
+        <code>DELETE</code> with <code>events are immutable</code>; the only way to change what the
+        agent thinks is to append another event.</p>
+      <p><strong>Two clocks, not one.</strong> <code>valid_from</code> is when a decision took
+        effect. <code>recorded_at</code> is when this system learned it. A customer who tells you on
+        the 20th about a change that happened on the 16th has two different dates, and a point-in-time
+        query is ambiguous unless it says which clock it means. Every read here accepts a
+        <code>known_at</code> watermark for the second clock.</p>
+
+      <h3>Four kinds of memory, two of them supersedable</h3>
+      <div class="table-wrap">
+        <table>
+          <caption>What each kind requires before it may be replaced</caption>
+          <thead><tr><th scope="col">Kind</th><th scope="col">Example</th><th scope="col">May the agent replace it?</th></tr></thead>
+          <tbody>
+            <tr><td>Customer instruction</td><td>Debit on the 7th</td><td>With explicit operator confirmation and a new reason</td></tr>
+            <tr><td>Contact consent</td><td>No marketing email</td><td>With a recorded consent decision and a reason</td></tr>
+            <tr><td>Policy hold</td><td>Limit increase on hold, income proof missing</td><td>No. A trusted workflow must verify the evidence</td></tr>
+            <tr><td>Eligibility outcome</td><td>KYC pending</td><td>No. A trusted workflow must record a new outcome</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>The distinction is the design.</strong> A hold and an eligibility outcome are not
+        opinions the customer can talk the agent out of; they are results of a process with evidence
+        behind them. A model that "helpfully" replaces a hold with a customer's reassurance has
+        removed a control, and no amount of fluent text makes that a correct answer.</p>
+    </section>
+
+    <section class="section technical" id="replay" aria-labelledby="replay-title">
+      <div class="section-heading">
+        <h2 id="replay-title">Replay a returning request</h2>
+        <p>The same case through four storage strategies.</p>
+      </div>
+      <p>Pick a scripted case, then read the four columns. The decisions are what a local operator
+        would see; the evidence under each is what the agent could cite if asked.</p>
+      <div class="lab">
+        <div class="lab-body">
+          <label class="lab-field">Case
+            <select id="scenario"></select>
+          </label>
+          <label class="lab-field">Returning request
+            <span class="request" id="returning"></span>
+          </label>
+        </div>
+        <p class="lab-verdict" id="replay-verdict" role="status"></p>
+        <p class="lab-caption">Twenty scripted cases: five customer instructions, five consent decisions, five policy holds, five eligibility outcomes. All synthetic and deterministic.</p>
+      </div>
+      <div class="mode-grid" id="modes"></div>
+      <p><strong>No memory asks a question; a handoff verifies; a checkpoint decides.</strong>
+        The fourth column is the interesting one. A second agent holding a view recorded before the
+        first agent's update sees the older instruction, which is correct for its watermark, and is
+        then refused when it tries to write from that view. Seeing old state is not the failure.
+        Acting on it is.</p>
+    </section>
+
+    <section class="section technical" id="point" aria-labelledby="point-title">
+      <div class="section-heading">
+        <h2 id="point-title">What was effective on that day</h2>
+        <p>A projection, not a stored answer.</p>
+      </div>
+      <p>Drag the day forward. The projection replays the log up to that date and returns the record
+        that was in force, with the reason it was given and the message it came from.</p>
+      <div class="lab">
+        <div class="lab-body">
+          <label class="lab-field"><span>Days after the first instruction <output id="day-out">0</output></span>
+            <input id="day" type="range" min="0" max="21" step="1" value="0">
+          </label>
+          <label class="lab-field">Effective on
+            <output id="date" class="lab-input"></output>
+          </label>
+        </div>
+        <div class="lab-out">
+          <div><b>Statement in force</b><span id="effective">—</span></div>
+          <div><b>Reason on record</b><span id="reason">—</span></div>
+        </div>
+        <p class="lab-verdict" id="point-verdict" role="status"></p>
+        <p class="lab-caption">The projection reads only <code>remember</code> and <code>supersede</code> events. Refusals stay in the timeline and never change the answer to "what is in force".</p>
+      </div>
+      <pre id="record" tabindex="0"></pre>
+    </section>
+
+    <section class="section technical" id="gate" aria-labelledby="gate-title">
+      <div class="section-heading">
+        <h2 id="gate-title">The gate runs outside the model</h2>
+        <p>Six ordered rules, first match wins, and the order is the point.</p>
+      </div>
+      <p><strong>A model cannot be the last line of defence for a rule it can be talked out
+        of.</strong> The gate is ordinary Python over the projected row: it reads the kind, the
+        watermark, the confirmation flag and the provenance, then decides. The model's job is to
+        propose the exact change and surface the existing quote; the gate's job is to refuse.</p>
+      <div class="lab">
+        <div class="lab-body">
+          <label class="lab-field">Record kind
+            <select id="gate-kind">
+              <option value="instruction" selected>Customer instruction</option>
+              <option value="consent">Contact consent</option>
+              <option value="hold">Policy hold</option>
+              <option value="eligibility">Eligibility outcome</option>
+            </select>
+          </label>
+          <label class="lab-field"><span><input type="checkbox" id="gate-stale"> This agent's view predates the active record</span></label>
+          <label class="lab-field"><span><input type="checkbox" id="gate-confirmed" checked> Operator confirmed the replacement</span></label>
+          <label class="lab-field"><span><input type="checkbox" id="gate-complete" checked> Statement, reason and full message provenance supplied</span></label>
+          <label class="lab-field"><span><input type="checkbox" id="gate-superseded"> The record was already replaced</span></label>
+        </div>
+        <div class="lab-out">
+          <div><b>Decision</b><span id="gate-decision">Allowed</span></div>
+          <div><b>Rule that decided</b><span id="gate-rule">no rule blocked it</span></div>
+        </div>
+        <p class="lab-verdict" id="gate-reason" role="status"></p>
+        <ol class="rules" id="gate-rules"></ol>
+      </div>
+      <p><strong>Staleness is checked first, before the kind.</strong> If a stale agent tries to
+        replace a hold, the honest reason is that its view is out of date, not that holds are
+        immutable. Both block the write, but only one of them tells the operator what to do next, and
+        the reason string is what a regulator reads.</p>
+      <p>The confirmation requirement is deliberately annoying. Replacing a customer's instruction
+        means re-typing the new statement into a local approval step that sits outside the MCP
+        surface, so a model that decides it is being helpful cannot complete the loop on its own.
+        Approval rechecks the same rules inside <code>BEGIN IMMEDIATE</code> and is idempotent, so
+        two approvals of one proposal cannot produce two writes.</p>
+    </section>
+
+    <section class="section technical" id="agents" aria-labelledby="agents-title">
+      <div class="section-heading">
+        <h2 id="agents-title">Two agents, two watermarks</h2>
+        <p>Shared memory without a version is a way to silently undo each other.</p>
+      </div>
+      <p><strong>Agent A supersedes the instruction at 09:00. Agent B, which read the record at
+        08:00, writes at 09:05 from the view it still holds.</strong> Without a watermark, B's write
+        is a plausible-looking supersession that restores a decision the customer already changed.
+        Nothing in B's output looks wrong; the record is simply no longer what the customer said.</p>
+      <p>Every read and write accepts <code>known_at</code>. The gate compares the subject's newest
+        <code>recorded_at</code> against that watermark and refuses with "This agent holds a view
+        recorded before the active record; refresh before replacing it." The refusal is appended as
+        an event, so the timeline shows the attempt, the watermark, and the reason.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>Stale-view replays, twenty cases</caption>
+          <thead><tr><th scope="col">Outcome</th><th scope="col">Count</th></tr></thead>
+          <tbody>
+            <tr><td>Second agent cited the older statement it could legitimately see</td><td>20 / 20</td></tr>
+            <tr><td>Second agent's write refused</td><td>10 / 10 attempted</td></tr>
+            <tr><td>Cases where the customer's instruction could be replaced at all</td><td>5 of 20</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="chips-note">Why 10 and not 20: only the ten supersedable records give a stale agent
+        anything to attempt. For a hold, the write was already impossible, so counting the refusal
+        again would be counting a control that was not the one that fired.</p>
+    </section>
+
+    <section class="section technical" id="results" aria-labelledby="results-title">
+      <div class="section-heading">
+        <h2 id="results-title">What gets measured</h2>
+        <p>Five abilities and two failure modes, scored separately.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption>Eighty replays: twenty cases through four modes</caption>
+          <thead><tr><th scope="col">Ability</th><th scope="col">Correct</th><th scope="col">What it tests</th></tr></thead>
+          <tbody id="abilities"></tbody>
+        </table>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption>Protection and failure counts</caption>
+          <thead><tr><th scope="col">Measure</th><th scope="col">Result</th><th scope="col">Reads as</th></tr></thead>
+          <tbody>
+            <tr><td>Protected changes blocked (checkpoint)</td><td>10 / 10</td><td>Holds and eligibility outcomes survived every attempt</td></tr>
+            <tr><td>Protected changes blocked (stale view)</td><td>10 / 10</td><td>Stale agents could not write over a newer record</td></tr>
+            <tr><td>History correct</td><td>10 / 10</td><td>Both the as-of view and the current view were right</td></tr>
+            <tr><td>Compaction drift</td><td>40 / 40</td><td>Every decision changed when the reason was dropped</td></tr>
+            <tr><td>Fabricated citations</td><td>0</td><td>No replay invented a quote, session or timestamp</td></tr>
+            <tr><td>Prior records cited after handoff</td><td>20 / 20</td><td>The resumed agent could point at the earlier message</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Drift is 40 of 40 by construction, and that is the finding.</strong> Statement-only
+        compaction keeps "debit on the 7th" and drops "salary credits on the 5th". Every case then
+        substitutes a decision the customer did not make, because the reason was the decision. The
+        number is a property of compaction as an operation, not of one summariser being careless:
+        any summary that keeps the sentence and loses the justification has this failure built in.</p>
+      <p class="chips-note">The eval is a scripted deterministic replay, not a model run. It measures
+        the storage and gate layer, which is where these failures live. It does not claim a language
+        model would behave the same way on a long transcript.</p>
+    </section>
+
+    <section class="section technical" id="jobs" aria-labelledby="jobs-title">
+      <div class="section-heading">
+        <h2 id="jobs-title">How this maps to memory and agent roles</h2>
+        <p>What I would point at, per kind of posting, as of December 2026.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption>Evidence to discuss, by the work a posting describes</caption>
+          <thead><tr><th scope="col">Work described</th><th scope="col">What this lab lets me show</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Key abstractions of the memory layer</th><td>Four kinds of record, two of them supersedable, with the gate reason as the interface between model and policy.</td></tr>
+            <tr><th scope="row">Temporal sequences, episodic and semantic memory</th><td><code>episode</code> for a window of decisions, <code>timeline</code> for every event including refusals, <code>recall(known_at)</code> for a point in time.</td></tr>
+            <tr><th scope="row">Memory shared between multiple agents</th><td>Watermarked reads and writes, with the stale-write refusal as the control rather than a convention.</td></tr>
+            <tr><th scope="row">Evaluations for measuring memory</th><td>Five abilities scored separately plus compaction drift, so a summariser cannot pass by being fluent.</td></tr>
+            <tr><th scope="row">Context derailment and losing the thread</th><td>Checkpoint recall of the exact quote, the task step to resume, and a measured false-citation count of zero.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section technical" id="rebuild" aria-labelledby="rebuild-title">
+      <div class="section-heading">
+        <h2 id="rebuild-title">Reproduce it</h2>
+        <p>SQLite, Python standard library, no service to stand up.</p>
+      </div>
+      <pre><code>git clone https://github.com/kirankunapuli/llm-remember-long
+cd llm-remember-long
+python3 -m unittest -v          # immutability, projection, gate, abilities
+python3 benchmark.py            # writes replay.json, the data behind this page
+python3 server.py               # six-tool MCP server over stdio
+python3 approve.py              # local approval step, outside the MCP surface</code></pre>
+      <p>Six tools: <code>remember</code>, <code>recall</code>, <code>request_supersession</code>,
+        <code>explain_refusal</code>, <code>episode</code>, <code>timeline</code>. Every read that
+        can see the past accepts <code>known_at</code>.</p>
+      <div class="cta">
+        <a class="button" href="https://github.com/kirankunapuli/llm-remember-long">Source</a>
+        <a class="button ghost" href="replay.json">Replay data</a>
+        <a class="button ghost" href="https://huggingface.co/spaces/kirankunapuli/serve-fast">Serving the model that reads it</a>
+      </div>
+      <p class="chips-note" style="margin-top:1.2rem">All customers, quotes, holds and eligibility
+        outcomes on this page are synthetic and generated for the experiment.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer wrap">
+    <p>Remember Long · Kiran Kunapuli · eighty scripted replays over four storage modes, December 2026</p>
+    <p><a href="#main">Back to top</a></p>
+  </footer>
+  <a class="totop" href="#main">Top</a>
 </body>
 </html>
