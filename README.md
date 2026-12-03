@@ -2,7 +2,7 @@
 
 Third project in a series where I learn by building. [Think Small](https://github.com/kirankunapuli/llm-think-small) taught a small model to work through a problem before answering. This one asks what an assistant has to keep so a customer can come back ten days later and still be served correctly.
 
-**Status: working prototype.** A deterministic 80-row replay over four storage modes, an append-only SQLite event log with a projection rebuilt from it, a six-tool local stdio MCP server, five per-ability scores, and a private static Space. The replay does not use an LLM.
+**Status: working prototype.** A deterministic 80-row replay over four storage modes, an append-only SQLite event log with a projection rebuilt from it, a six-tool local stdio MCP server, five per-ability scores, and a static Space. The replay does not use an LLM.
 
 **Written December 2026.** The domain: a digital assistant for a bank, a lending fintech, or an ecommerce marketplace, where the thing you forgot is a customer instruction and forgetting it is not merely inconvenient.
 
@@ -222,7 +222,7 @@ Building on the framework first inverts the lesson. You learn an API, and the co
 
 ## The Space
 
-The first Space is private. The scripted replay runs on CPU.
+The scripted replay runs on CPU.
 
 - One page: the scenario on the left, three columns on the right — **no memory**, **client handoff**, **checkpoint**. Press *two weeks later* and watch each column answer the contradicting message.
 - Under each answer, the exact rows it used — or the empty space where the rows would have been. The empty column is the most instructive thing on the page.
