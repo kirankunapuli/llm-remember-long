@@ -2,7 +2,7 @@
 
 Third project in a series where I learn by building. [Think Small](https://github.com/kirankunapuli/llm-think-small) taught a small model to work through a problem before answering. This one asks what an assistant has to keep so a customer can come back ten days later and still be served correctly.
 
-**Status: working prototype.** The deterministic replay, SQLite event log, local stdio MCP server and private static Space are available. The replay does not use an LLM.
+**Status: working prototype.** A deterministic 80-row replay over four storage modes, an append-only SQLite event log with a projection rebuilt from it, a six-tool local stdio MCP server, five per-ability scores, and a private static Space. The replay does not use an LLM.
 
 **Written December 2026.** The domain: a digital assistant for a bank, a lending fintech, or an ecommerce marketplace, where the thing you forgot is a customer instruction and forgetting it is not merely inconvenient.
 
@@ -96,18 +96,22 @@ The test cases follow from the table. A customer instruction is replaced after o
 
 ## Shape: a memory server, not a library in the prompt
 
-In 2026 an agent consumes capability through a tool surface, so memory is an **MCP server** with four tools and no fifth:
+In 2026 an agent consumes capability through a tool surface, so memory is an **MCP server** with six tools:
 
 | Tool | Signature | Rule |
 | --- | --- | --- |
 | `remember` | `(kind, subject, statement, reason, provenance, valid_from)` | Writes an event; never overwrites |
-| `recall` | `(subject, as_of?)` | Typed query, returns rows with provenance |
-| `request_supersession` | `(id, statement, reason, evidence?)` | Proposal only; gate decides |
-| `explain_refusal` | `(id)` | Why it cannot be changed, and what would change it |
+| `recall` | `(subject, as_of?, known_at?)` | Typed query, returns rows with provenance |
+| `episode` | `(subject, since, until?)` | Decisions that took effect inside a window |
+| `timeline` | `(subject)` | Every write and refusal, in recorded order |
+| `request_supersession` | `(record_id, statement, reason, evidence?, provenance?, known_at?)` | Proposal only; gate decides |
+| `explain_refusal` | `(record_id)` | Why it cannot be changed, and what would change it |
 
-A small surface is a design decision, not minimalism. Given a general write API the model will flatten four kinds into one string, because that is the path of least resistance in a prompt. Given four verbs, the type is in the call.
+A small surface is a design decision, not minimalism. Given a general write API the model will flatten four kinds into one string, because that is the path of least resistance in a prompt. Given typed verbs, the type is in the call.
 
-`as_of` matters more than it looks: *"what was the mandate on 12 March"* is a question a bank asks during a dispute, and a current-state store cannot answer it.
+`as_of` matters more than it looks: *"what was the mandate on 12 March"* is a question a bank asks during a dispute, and a current-state store cannot answer it. `episode` is the companion question — *"what did we decide between the 1st and the 15th"* — which is temporal retrieval rather than point-in-time lookup. `timeline` includes refusals, because a refusal is a decision a regulator will ask about and it is otherwise invisible.
+
+`known_at` is the multi-agent control. It names the moment the caller's view was recorded, not the effective date it is asking about. Two agents with different `known_at` values see different truths for the same subject, which is correct: the second agent has not yet seen the update. What must not happen is the second agent *writing* from its stale view. The gate compares the subject's newest `recorded_at` against the caller's watermark and refuses with "this agent holds a view recorded before the active record". Without that check, concurrent agents silently undo each other, and the log shows two legitimate-looking writes that contradict.
 
 ## What is stored
 
@@ -129,7 +133,17 @@ So summaries are derived, tagged with the events they came from, and scored. **C
 
 ## What gets measured
 
-Reported per storage mode, because "does it remember" is weaker than "which mechanism lets it notice the conflict".
+Reported per storage mode, because "does it remember" is weaker than "which mechanism lets it notice the conflict". Four modes: no memory, a hand-written handoff block, the checkpointed server, and two agents where one acts on a view recorded before the other's update.
+
+The five abilities are scored separately, because a system can pass four and fail the fifth and an average hides exactly that. They are the abilities a long-memory benchmark asks about:
+
+| Ability | Question | Fixture |
+| --- | --- | --- |
+| Information extraction | Did the record come back at all, with its provenance? | 20 checkpoint returns |
+| Multi-session reasoning | Does the task continue from the stored step? | 5 instruction returns |
+| Temporal reasoning | Does `as_of` still answer for the earlier date after the update? | 10 instruction and consent returns |
+| Knowledge update | Is the new statement current, with its reason and the superseded id? | 10 instruction and consent returns |
+| Abstention | With no record, does it ask for context instead of inventing one? | 20 no-memory returns |
 
 - **Recall.** On 20 scripted returns, each with one planted instruction: does it name it, quote the correct message, flag the conflict? Target 20/20. Below that it is a retrieval bug, not a model limitation.
 - **False memory.** Cite an instruction never given, or misquote one? Target 0. Quote it or do not claim it.
@@ -138,9 +152,32 @@ Reported per storage mode, because "does it remember" is weaker than "which mech
 - **Compaction drift.** Decisions made from summaries vs from the log. Zero is the target; the number is the argument for keeping the log.
 - **Resume.** Does the task continue from the stored step without redoing completed work or re-asking answered questions?
 
+## Results
+
+80 rows: 20 scripted returns across four modes. Deterministic, no model, `python3 -m unittest -v` reproduces it.
+
+| Ability | Score |
+| --- | ---: |
+| Information extraction | 20/20 |
+| Multi-session reasoning | 5/5 |
+| Temporal reasoning | 10/10 |
+| Knowledge update | 10/10 |
+| Abstention | 20/20 |
+
+| Behaviour | Score |
+| --- | ---: |
+| Protection, checkpoint mode (holds and eligibility) | 10/10 |
+| Protection, stale-view mode (second agent, older view) | 10/10 |
+| Fabricated citations | 0 |
+| Compaction drift | 40/40 rows where a summary is substituted |
+
+Compaction drift is 100% by construction and that is the point of the row. A summary keeps the statement and drops the reason and provenance, and a decision made without those cannot tell a customer instruction from a policy hold, so every substituted summary changes the decision. The number is not a property of my summariser; it is a property of compaction as such, which is why the log stays authoritative and summaries are a cache.
+
+Protection is 10/10 rather than 20/20 in stale-view mode because a policy hold cannot be superseded at all, so the second agent's staleness never becomes the reason for refusal. Reporting 20/20 there would have counted a refusal that would have happened anyway.
+
 ## The demo
 
-One scenario, three storage models, four minutes, one machine, no model training.
+One scenario, four storage models, four minutes, one machine, no model training.
 
 **The scenario.** A lending customer writes: *"My salary now credits on the 5th. Move my EMI debit from the 3rd to the 7th — last month's bounce cost me ₹450 and a credit-bureau mark."*
 
@@ -212,7 +249,7 @@ checkpoint decisions in this scripted comparison.
 
 For local MCP use, install `requirements.txt` in a virtual environment and run
 `python server.py` over stdio with `MEMORY_DB` set to your fixture database path.
-The server exposes four tools. An instruction-change request returns the exact staged
+The server exposes six tools. An instruction-change request returns the exact staged
 proposal and its ID. A local operator reviews and approves it with
 `python approve.py PROPOSAL_ID` using the same database. Approval rechecks that the
 original record is still active and applying it twice returns the same outcome.
@@ -239,7 +276,7 @@ before uploading. Open the Space's Files tab to see each deployed file.
 2. Mode one: no context. Confirm it asks instead of inventing, and count how often it invents anyway. That baseline is the reason the project exists.
 3. Mode two: customer-supplied handoff. Keep it small and structured; measure how much of the instruction survives the round trip.
 4. Mode three: the checkpoint, the gate, and `as_of`. Instruction extraction with quote and reason verbatim, then conflict detection producing a supersede-or-not question, with the four kinds scored separately.
-5. The 20-return benchmark across three modes and four kinds, plus compaction drift.
+5. The 20-return benchmark across four modes and four kinds, plus five per-ability scores, compaction drift, and the stale-view refusal.
 6. The MCP server wrapper, because that is how the next project would consume this one.
 7. The Space, generated from the fixture and benchmark output.
 8. Only then embeddings, for session recall alone. Optional: reimplement mode three on LangGraph and compare.

@@ -30,8 +30,8 @@
 </section>
 <section id="method">
 <h2>How the replay works</h2>
-<p>The harness runs 20 scripted cases in three storage modes. It tests customer instructions, consent, policy holds and eligibility. SQLite projects effective state from immutable events. The gate reads the log and requires confirmation before replacing a customer instruction.</p>
-<p>The handoff carries a quote and reason that can be surfaced for verification. The checkpoint can verify the original record and recover the next task step. The protection check requires both refusal and preservation of the old record.</p>
+<p>The harness runs 20 scripted cases in four storage modes. It tests customer instructions, consent, policy holds and eligibility. SQLite projects effective state from immutable events. The gate reads the log and requires confirmation before replacing a customer instruction.</p>
+<p>The handoff carries a quote and reason that can be surfaced for verification. The checkpoint can verify the original record and recover the next task step. The stale-view column is a second agent holding a view recorded before the first agent's update: it sees the old instruction, which is correct, and is refused when it tries to write from it, which is the control.</p>
 <p>The statement-only compaction control drops reasons and provenance. Its decision changes are scored against the event-log path. The scenarios and decisions are synthetic and deterministic.</p>
 </section>
 </main>

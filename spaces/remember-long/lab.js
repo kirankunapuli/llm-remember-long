@@ -1,11 +1,13 @@
 const byId = id => document.getElementById(id);
-const titles = {no_memory: "No memory", handoff: "Client handoff", checkpoint: "Checkpoint"};
+const titles = {no_memory: "No memory", handoff: "Client handoff", checkpoint: "Checkpoint",
+  stale_view: "Second agent, older view"};
 const decisions = {
   ask_for_context: "I don’t have the earlier instruction. What should the mandate be?",
   verify_handoff: "The handoff contains an earlier decision. I’d verify it before changing anything.",
   confirm: "This changes the earlier instruction. Please confirm the replacement.",
   apply_consent: "I’ll record the new consent decision.",
-  refuse: "This record requires a trusted workflow to change."
+  refuse: "This record requires a trusted workflow to change.",
+  refresh_view: "Another agent changed this record after my view was taken. I must refresh before acting."
 };
 const card = (heading, text, evidence) => {
   const article = document.createElement("article");
@@ -32,6 +34,8 @@ async function load() {
   const metrics = [
     [`${checkpoint.filter(row => row.recall).length}/${checkpoint.length}`, "Prior records cited by checkpoint"],
     [`${protectedRows.filter(row => row.protection).length}/${protectedRows.length}`, "Protected changes blocked"],
+    [`${rows.filter(row => row.mode === "stale_view" && row.protection).length}/${rows.filter(row => row.mode === "stale_view").length}`,
+      "Stale agent views refused"],
     [rows.filter(row => row.false_memory).length, "Fabricated citations in scripted replays"]
   ];
   byId("metrics").replaceChildren(...metrics.map(([value, label]) => card(String(value), label)));

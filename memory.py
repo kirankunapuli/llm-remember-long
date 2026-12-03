@@ -13,6 +13,8 @@ RULES = {
     "hold": "A trusted workflow must verify the required evidence.",
     "eligibility": "A trusted workflow must record a new eligibility outcome.",
 }
+STALE_VIEW = ("This agent holds a view recorded before the active record; "
+              "refresh before replacing it.")
 
 
 def timestamp(value=None):
@@ -85,22 +87,71 @@ class Memory:
                 and (row["valid_to"] is None or point < row["valid_to"])
             ]
 
+    def timeline(self, subject):
+        """Every decision written for one subject, in the order it was recorded."""
+        with closing(sqlite3.connect(self.path)) as db:
+            records = self.project(db)
+            entries = []
+            for sequence, event_type, recorded_at, encoded in db.execute(
+                "SELECT sequence, type, recorded_at, payload FROM events ORDER BY sequence"
+            ):
+                payload = json.loads(encoded)
+                if event_type in {"remember", "supersede"}:
+                    if payload.get("subject") != subject:
+                        continue
+                    entries.append(dict(
+                        sequence=sequence, event=event_type, recorded_at=recorded_at, id=payload["id"],
+                        statement=payload.get("statement"), reason=payload.get("reason"),
+                        valid_from=payload.get("valid_from"), author=payload.get("author"),
+                        supersedes=payload.get("supersedes"),
+                    ))
+                elif event_type == "refusal" and records.get(payload["id"], {}).get("subject") == subject:
+                    entries.append(dict(
+                        sequence=sequence, event="refusal", recorded_at=recorded_at, id=payload["id"],
+                        statement=None, reason=payload["reason"], valid_from=None, author=None,
+                        supersedes=None,
+                    ))
+        return entries
+
+    def episode(self, subject, since, until=None):
+        """Decisions that took effect inside a window, newest first."""
+        start = timestamp(since)
+        end = timestamp(until) if until is not None else None
+        rows = [
+            row for row in self.timeline(subject)
+            if row["valid_from"] and row["valid_from"] >= start and (end is None or row["valid_from"] < end)
+        ]
+        return sorted(rows, key=lambda row: row["valid_from"], reverse=True)
+
     def explain_refusal(self, record_id):
         with closing(sqlite3.connect(self.path)) as db:
             row = self.project(db)[record_id]
         return {"reason": row["reason"], "requirement": RULES[row["kind"]]}
 
     def request_supersession(self, record_id, statement, reason, evidence=None, *,
-                             confirmed=False, provenance=None, valid_from=None):
+                             confirmed=False, provenance=None, valid_from=None, known_at=None):
         with closing(sqlite3.connect(self.path)) as db, db:
             db.execute("BEGIN IMMEDIATE")
-            return self._supersede(db, record_id, statement, reason, confirmed, provenance, valid_from)
+            return self._supersede(db, record_id, statement, reason, confirmed, provenance,
+                                   valid_from, known_at)
 
-    def _supersede(self, db, record_id, statement, reason, confirmed, provenance, valid_from):
+    @staticmethod
+    def _stale(db, row, known_at):
+        """True when the subject gained a record after the view this agent is holding."""
+        if known_at is None:
+            return False
+        watermark = timestamp(known_at)
+        return any(entry["subject"] == row["subject"] and entry["recorded_at"] > watermark
+                   for entry in Memory.project(db).values())
+
+    def _supersede(self, db, record_id, statement, reason, confirmed, provenance, valid_from,
+                   known_at=None):
         row = self.project(db)[record_id]
         point = timestamp(valid_from)
         refusal = None
-        if row.get("superseded_by") or point < row["valid_from"]:
+        if self._stale(db, row, known_at):
+            refusal = STALE_VIEW
+        elif row.get("superseded_by") or point < row["valid_from"]:
             refusal = "The requested replacement does not follow the active record."
         elif row["kind"] in {"hold", "eligibility"}:
             refusal = f'{row["reason"]} {RULES[row["kind"]]}'
@@ -119,13 +170,16 @@ class Memory:
         self.append(db, "supersede", record)
         return {"accepted": True, "id": record["id"]}
 
-    def propose(self, record_id, statement, reason, provenance):
+    def propose(self, record_id, statement, reason, provenance, known_at=None):
         """Stage the exact instruction change for confirmation by the local operator."""
         with closing(sqlite3.connect(self.path)) as db, db:
             db.execute("BEGIN IMMEDIATE")
             row = self.project(db)[record_id]
+            if self._stale(db, row, known_at):
+                self.append(db, "refusal", {"id": record_id, "reason": STALE_VIEW})
+                return {"accepted": False, "reason": refusal}
             if row["kind"] != "instruction" or row.get("superseded_by"):
-                return self._supersede(db, record_id, statement, reason, False, provenance, None)
+                return self._supersede(db, record_id, statement, reason, False, provenance, None, known_at)
             if not statement.strip() or not reason.strip() or not all(
                 (provenance or {}).get(key) for key in PROVENANCE_FIELDS
             ):

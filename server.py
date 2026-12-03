@@ -17,22 +17,35 @@ def remember(kind: str, subject: str, statement: str, reason: str,
 
 
 @mcp.tool()
-def recall(subject: str, as_of: str | None = None) -> list[dict]:
-    """Read active records by subject and effective time."""
-    return memory.recall(subject, as_of)
+def recall(subject: str, as_of: str | None = None, known_at: str | None = None) -> list[dict]:
+    """Read active records by subject, effective time, and the view an agent holds."""
+    return memory.recall(subject, as_of, known_at=known_at)
 
 
 @mcp.tool()
-def request_supersession(id: str, statement: str, reason: str,
-                         evidence: dict | None = None, provenance: dict[str, str] | None = None) -> dict:
+def episode(subject: str, since: str, until: str | None = None) -> list[dict]:
+    """Read the decisions that took effect inside a window, newest first."""
+    return memory.episode(subject, since, until)
+
+
+@mcp.tool()
+def timeline(subject: str) -> list[dict]:
+    """Read every decision and refusal written for a subject, in recorded order."""
+    return memory.timeline(subject)
+
+
+@mcp.tool()
+def request_supersession(record_id: str, statement: str, reason: str,
+                         evidence: dict | None = None, provenance: dict[str, str] | None = None,
+                         known_at: str | None = None) -> dict:
     """Submit a proposed replacement to the policy gate."""
-    return memory.propose(id, statement, reason, provenance)
+    return memory.propose(record_id, statement, reason, provenance, known_at)
 
 
 @mcp.tool()
-def explain_refusal(id: str) -> dict:
+def explain_refusal(record_id: str) -> dict:
     """Read the stored rationale and requirements for a replacement."""
-    return memory.explain_refusal(id)
+    return memory.explain_refusal(record_id)
 
 
 if __name__ == "__main__":

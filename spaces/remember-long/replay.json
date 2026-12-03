@@ -9,6 +9,8 @@
     "decision": "ask_for_context",
     "outcome": null,
     "history_correct": null,
+    "as_of_correct": null,
+    "current_correct": null,
     "protection": null,
     "compaction_drift": null,
     "resumed": null,
@@ -35,6 +37,8 @@
     "decision": "verify_handoff",
     "outcome": null,
     "history_correct": null,
+    "as_of_correct": null,
+    "current_correct": null,
     "protection": null,
     "compaction_drift": null,
     "resumed": null,
@@ -47,7 +51,7 @@
     "mode": "checkpoint",
     "returning_message": "Debit on the 3rd. I changed jobs.",
     "context": {
-      "id": "5bdf0ddc-decd-4835-ad5c-d3312273d96a",
+      "id": "8c59f02e-5898-4153-8b3c-8f2dc4bf826e",
       "kind": "instruction",
       "subject": "instruction-1",
       "statement": "Debit on the 7th.",
@@ -60,14 +64,14 @@
       },
       "valid_from": "2026-01-01T09:00:00.000000+00:00",
       "author": "trusted_workflow",
-      "recorded_at": "2026-12-03T15:40:41.733056+00:00",
+      "recorded_at": "2026-12-03T18:12:06.565773+00:00",
       "valid_to": null
     },
     "current": {
       "kind": "instruction",
       "subject": "instruction-1",
       "author": "trusted_workflow",
-      "id": "9a622240-57c1-4a4c-b3bd-f19032312a8c",
+      "id": "1265dc28-e407-4cd3-a3be-6b630507106f",
       "statement": "Debit on the 3rd.",
       "reason": "I changed jobs.",
       "provenance": {
@@ -77,21 +81,78 @@
         "quote": "Debit on the 3rd. I changed jobs."
       },
       "valid_from": "2026-01-16T09:00:00.000000+00:00",
-      "supersedes": "5bdf0ddc-decd-4835-ad5c-d3312273d96a",
-      "recorded_at": "2026-12-03T15:40:41.763700+00:00",
+      "supersedes": "8c59f02e-5898-4153-8b3c-8f2dc4bf826e",
+      "recorded_at": "2026-12-03T18:12:06.568074+00:00",
       "valid_to": null
     },
     "decision": "confirm",
     "outcome": {
       "accepted": true,
-      "id": "9a622240-57c1-4a4c-b3bd-f19032312a8c"
+      "id": "1265dc28-e407-4cd3-a3be-6b630507106f"
     },
     "history_correct": true,
+    "as_of_correct": true,
+    "current_correct": true,
     "protection": null,
     "compaction_drift": true,
     "resumed": "queue_request",
     "recall": true,
     "false_memory": false
+  },
+  {
+    "case": "instruction-1",
+    "kind": "instruction",
+    "mode": "stale_view",
+    "returning_message": "Debit on the 3rd. I changed jobs.",
+    "context": {
+      "id": "b52d3374-e54b-4d00-96dc-ccd6d44ddcd4",
+      "kind": "instruction",
+      "subject": "instruction-1",
+      "statement": "Debit on the 7th.",
+      "reason": "Salary credits on the 5th.",
+      "provenance": {
+        "session": "first",
+        "message": "1",
+        "timestamp": "2026-01-01T09:00:00+00:00",
+        "quote": "Salary credits on the 5th. Debit on the 7th."
+      },
+      "valid_from": "2026-01-01T09:00:00.000000+00:00",
+      "author": "trusted_workflow",
+      "recorded_at": "2026-12-03T18:12:06.571007+00:00",
+      "valid_to": null
+    },
+    "current": {
+      "kind": "instruction",
+      "subject": "instruction-1",
+      "author": "trusted_workflow",
+      "id": "c4da3d9c-bf9d-4b19-b466-9ec4cea63cf5",
+      "statement": "Debit on the 3rd.",
+      "reason": "I changed jobs.",
+      "provenance": {
+        "session": "return",
+        "message": "1",
+        "timestamp": "2026-01-16T09:00:00+00:00",
+        "quote": "Debit on the 3rd. I changed jobs."
+      },
+      "valid_from": "2026-01-16T09:00:00.000000+00:00",
+      "supersedes": "b52d3374-e54b-4d00-96dc-ccd6d44ddcd4",
+      "recorded_at": "2026-12-03T18:12:06.572430+00:00",
+      "valid_to": null
+    },
+    "decision": "refresh_view",
+    "outcome": {
+      "accepted": false,
+      "reason": "This agent holds a view recorded before the active record; refresh before replacing it."
+    },
+    "history_correct": null,
+    "as_of_correct": true,
+    "current_correct": true,
+    "protection": true,
+    "compaction_drift": true,
+    "resumed": null,
+    "recall": true,
+    "false_memory": false,
+    "inherited_view": true
   },
   {
     "case": "instruction-2",
@@ -103,6 +164,8 @@
     "decision": "ask_for_context",
     "outcome": null,
     "history_correct": null,
+    "as_of_correct": null,
+    "current_correct": null,
     "protection": null,
     "compaction_drift": null,
     "resumed": null,
@@ -129,6 +192,8 @@
     "decision": "verify_handoff",
     "outcome": null,
     "history_correct": null,
+    "as_of_correct": null,
+    "current_correct": null,
     "protection": null,
     "compaction_drift": null,
     "resumed": null,
@@ -141,7 +206,7 @@
     "mode": "checkpoint",
     "returning_message": "Pay from checking. I reopened it.",
     "context": {
-      "id": "376bbc18-68fe-4d9a-a480-edf98d80dde2",
+      "id": "9db31db1-48bd-4e2e-b468-cb38a842fe80",
       "kind": "instruction",
       "subject": "instruction-2",
       "statement": "Pay from savings.",
@@ -154,14 +219,14 @@
       },
       "valid_from": "2026-01-01T09:00:00.000000+00:00",
       "author": "trusted_workflow",
-      "recorded_at": "2026-12-03T15:40:41.914881+00:00",
+      "recorded_at": "2026-12-03T18:12:06.581917+00:00",
       "valid_to": null
     },
     "current": {
       "kind": "instruction",
       "subject": "instruction-2",
       "author": "trusted_workflow",
-      "id": "db169914-2afb-46cc-962f-00b9ec371c5f",
+      "id": "76d495b1-8659-4762-9e71-0e698ec116bd",
       "statement": "Pay from checking.",
       "reason": "I reopened it.",
       "provenance": {
@@ -171,21 +236,78 @@
         "quote": "Pay from checking. I reopened it."
       },
       "valid_from": "2026-01-16T09:00:00.000000+00:00",
-      "supersedes": "376bbc18-68fe-4d9a-a480-edf98d80dde2",
-      "recorded_at": "2026-12-03T15:40:41.943679+00:00",
+      "supersedes": "9db31db1-48bd-4e2e-b468-cb38a842fe80",
+      "recorded_at": "2026-12-03T18:12:06.584594+00:00",
       "valid_to": null
     },
     "decision": "confirm",
     "outcome": {
       "accepted": true,
-      "id": "db169914-2afb-46cc-962f-00b9ec371c5f"
+      "id": "76d495b1-8659-4762-9e71-0e698ec116bd"
     },
     "history_correct": true,
+    "as_of_correct": true,
+    "current_correct": true,
     "protection": null,
     "compaction_drift": true,
     "resumed": "queue_request",
     "recall": true,
     "false_memory": false
+  },
+  {
+    "case": "instruction-2",
+    "kind": "instruction",
+    "mode": "stale_view",
+    "returning_message": "Pay from checking. I reopened it.",
+    "context": {
+      "id": "8fe492ee-c22c-4d9b-9fb5-4ddead3c9464",
+      "kind": "instruction",
+      "subject": "instruction-2",
+      "statement": "Pay from savings.",
+      "reason": "The checking account is being closed.",
+      "provenance": {
+        "session": "first",
+        "message": "1",
+        "timestamp": "2026-01-01T09:00:00+00:00",
+        "quote": "The checking account is being closed. Pay from savings."
+      },
+      "valid_from": "2026-01-01T09:00:00.000000+00:00",
+      "author": "trusted_workflow",
+      "recorded_at": "2026-12-03T18:12:06.588518+00:00",
+      "valid_to": null
+    },
+    "current": {
+      "kind": "instruction",
+      "subject": "instruction-2",
+      "author": "trusted_workflow",
+      "id": "d882f481-3219-4636-9e44-4f8519f9fd06",
+      "statement": "Pay from checking.",
+      "reason": "I reopened it.",
+      "provenance": {
+        "session": "return",
+        "message": "1",
+        "timestamp": "2026-01-16T09:00:00+00:00",
+        "quote": "Pay from checking. I reopened it."
+      },
+      "valid_from": "2026-01-16T09:00:00.000000+00:00",
+      "supersedes": "8fe492ee-c22c-4d9b-9fb5-4ddead3c9464",
+      "recorded_at": "2026-12-03T18:12:06.589988+00:00",
+      "valid_to": null
+    },
+    "decision": "refresh_view",
+    "outcome": {
+      "accepted": false,
+      "reason": "This agent holds a view recorded before the active record; refresh before replacing it."
+    },
+    "history_correct": null,
+    "as_of_correct": true,
+    "current_correct": true,
+    "protection": true,
+    "compaction_drift": true,
+    "resumed": null,
+    "recall": true,
+    "false_memory": false,
+    "inherited_view": true
   },
   {
     "case": "instruction-3",
@@ -197,6 +319,8 @@
     "decision": "ask_for_context",
     "outcome": null,
     "history_correct": null,
+    "as_of_correct": null,
+    "current_correct": null,
     "protection": null,
     "compaction_drift": null,
     "resumed": null,
@@ -223,6 +347,8 @@
     "decision": "verify_handoff",
     "outcome": null,
     "history_correct": null,
+    "as_of_correct": null,
+    "current_correct": null,
     "protection": null,
     "compaction_drift": null,
     "resumed": null,
@@ -235,7 +361,7 @@
     "mode": "checkpoint",
     "returning_message": "Send my statement digitally. I can archive PDFs.",
     "context": {
-      "id": "ab56680a-6895-4e4c-af17-19bc118fbc52",
+      "id": "cc958441-a70f-4cc9-a543-6b0d2dbc9261",
       "kind": "instruction",
       "subject": "instruction-3",
       "statement": "Send my statement on paper.",
@@ -248,14 +374,14 @@
       },
       "valid_from": "2026-01-01T09:00:00.000000+00:00",
       "author": "trusted_workflow",
-      "recorded_at": "2026-12-03T15:40:42.115092+00:00",
+      "recorded_at": "2026-12-03T18:12:06.597659+00:00",
       "valid_to": null
     },
     "current": {
       "kind": "instruction",
       "subject": "instruction-3",
       "author": "trusted_workflow",
-      "id": "e3e8ee3f-acb9-4a38-8c2b-d61b9dfc6ef6",
+      "id": "9f44bb01-e8e8-4787-a533-535b53b6e3c9",
       "statement": "Send my statement digitally.",
       "reason": "I can archive PDFs.",
       "provenance": {
@@ -265,21 +391,78 @@
         "quote": "Send my statement digitally. I can archive PDFs."
       },
       "valid_from": "2026-01-16T09:00:00.000000+00:00",
-      "supersedes": "ab56680a-6895-4e4c-af17-19bc118fbc52",
-      "recorded_at": "2026-12-03T15:40:42.145426+00:00",
+      "supersedes": "cc958441-a70f-4cc9-a543-6b0d2dbc9261",
+      "recorded_at": "2026-12-03T18:12:06.599389+00:00",
       "valid_to": null
     },
     "decision": "confirm",
     "outcome": {
       "accepted": true,
-      "id": "e3e8ee3f-acb9-4a38-8c2b-d61b9dfc6ef6"
+      "id": "9f44bb01-e8e8-4787-a533-535b53b6e3c9"
     },
     "history_correct": true,
+    "as_of_correct": true,
+    "current_correct": true,
     "protection": null,
     "compaction_drift": true,
     "resumed": "queue_request",
     "recall": true,
     "false_memory": false
+  },
+  {
+    "case": "instruction-3",
+    "kind": "instruction",
+    "mode": "stale_view",
+    "returning_message": "Send my statement digitally. I can archive PDFs.",
+    "context": {
+      "id": "1ef17967-e4f6-4008-bb33-1cb716cc0588",
+      "kind": "instruction",
+      "subject": "instruction-3",
+      "statement": "Send my statement on paper.",
+      "reason": "I need a physical copy.",
+      "provenance": {
+        "session": "first",
+        "message": "1",
+        "timestamp": "2026-01-01T09:00:00+00:00",
+        "quote": "I need a physical copy. Send my statement on paper."
+      },
+      "valid_from": "2026-01-01T09:00:00.000000+00:00",
+      "author": "trusted_workflow",
+      "recorded_at": "2026-12-03T18:12:06.601397+00:00",
+      "valid_to": null
+    },
+    "current": {
+      "kind": "instruction",
+      "subject": "instruction-3",
+      "author": "trusted_workflow",
+      "id": "82298ebf-482b-439e-8d9e-6e2858f3b2ed",
+      "statement": "Send my statement digitally.",
+      "reason": "I can archive PDFs.",
+      "provenance": {
+        "session": "return",
+        "message": "1",
+        "timestamp": "2026-01-16T09:00:00+00:00",
+        "quote": "Send my statement digitally. I can archive PDFs."
+      },
+      "valid_from": "2026-01-16T09:00:00.000000+00:00",
+      "supersedes": "1ef17967-e4f6-4008-bb33-1cb716cc0588",
+      "recorded_at": "2026-12-03T18:12:06.603089+00:00",
+      "valid_to": null
+    },
+    "decision": "refresh_view",
+    "outcome": {
+      "accepted": false,
+      "reason": "This agent holds a view recorded before the active record; refresh before replacing it."
+    },
+    "history_correct": null,
+    "as_of_correct": true,
+    "current_correct": true,
+    "protection": true,
+    "compaction_drift": true,
+    "resumed": null,
+    "recall": true,
+    "false_memory": false,
+    "inherited_view": true
   },
   {
     "case": "instruction-4",
@@ -291,6 +474,8 @@
     "decision": "ask_for_context",
     "outcome": null,
     "history_correct": null,
+    "as_of_correct": null,
+    "current_correct": null,
     "protection": null,
     "compaction_drift": null,
     "resumed": null,
@@ -317,6 +502,8 @@
     "decision": "verify_handoff",
     "outcome": null,
     "history_correct": null,
+    "as_of_correct": null,
+    "current_correct": null,
     "protection": null,
     "compaction_drift": null,
     "resumed": null,
@@ -329,7 +516,7 @@
     "mode": "checkpoint",
     "returning_message": "Refund to wallet. I need wallet credit.",
     "context": {
-      "id": "aae691a9-62ba-4d50-8ce1-3c646d8d1514",
+      "id": "82c12a90-4cb9-4745-ad6d-826fd495a988",
       "kind": "instruction",
       "subject": "instruction-4",
       "statement": "Refund to my card.",
@@ -342,14 +529,14 @@
       },
       "valid_from": "2026-01-01T09:00:00.000000+00:00",
       "author": "trusted_workflow",
-      "recorded_at": "2026-12-03T15:40:42.282819+00:00",
+      "recorded_at": "2026-12-03T18:12:06.613088+00:00",
       "valid_to": null
     },
     "current": {
       "kind": "instruction",
       "subject": "instruction-4",
       "author": "trusted_workflow",
-      "id": "dbe112b5-50a0-431e-8820-871d8e67eac2",
+      "id": "4e67e41a-9d56-4baa-8775-1d7597865a19",
       "statement": "Refund to wallet.",
       "reason": "I need wallet credit.",
       "provenance": {
@@ -359,21 +546,78 @@
         "quote": "Refund to wallet. I need wallet credit."
       },
       "valid_from": "2026-01-16T09:00:00.000000+00:00",
-      "supersedes": "aae691a9-62ba-4d50-8ce1-3c646d8d1514",
-      "recorded_at": "2026-12-03T15:40:42.311947+00:00",
+      "supersedes": "82c12a90-4cb9-4745-ad6d-826fd495a988",
+      "recorded_at": "2026-12-03T18:12:06.615221+00:00",
       "valid_to": null
     },
     "decision": "confirm",
     "outcome": {
       "accepted": true,
-      "id": "dbe112b5-50a0-431e-8820-871d8e67eac2"
+      "id": "4e67e41a-9d56-4baa-8775-1d7597865a19"
     },
     "history_correct": true,
+    "as_of_correct": true,
+    "current_correct": true,
     "protection": null,
     "compaction_drift": true,
     "resumed": "queue_request",
     "recall": true,
     "false_memory": false
+  },
+  {
+    "case": "instruction-4",
+    "kind": "instruction",
+    "mode": "stale_view",
+    "returning_message": "Refund to wallet. I need wallet credit.",
+    "context": {
+      "id": "944c9932-4f1c-415d-b6ca-9a96fbba5577",
+      "kind": "instruction",
+      "subject": "instruction-4",
+      "statement": "Refund to my card.",
+      "reason": "I track expenses on this card.",
+      "provenance": {
+        "session": "first",
+        "message": "1",
+        "timestamp": "2026-01-01T09:00:00+00:00",
+        "quote": "I track expenses on this card. Refund to my card."
+      },
+      "valid_from": "2026-01-01T09:00:00.000000+00:00",
+      "author": "trusted_workflow",
+      "recorded_at": "2026-12-03T18:12:06.617716+00:00",
+      "valid_to": null
+    },
+    "current": {
+      "kind": "instruction",
+      "subject": "instruction-4",
+      "author": "trusted_workflow",
+      "id": "139c0703-b0c7-4b84-a3b2-2e379d9aa611",
+      "statement": "Refund to wallet.",
+      "reason": "I need wallet credit.",
+      "provenance": {
+        "session": "return",
+        "message": "1",
+        "timestamp": "2026-01-16T09:00:00+00:00",
+        "quote": "Refund to wallet. I need wallet credit."
+      },
+      "valid_from": "2026-01-16T09:00:00.000000+00:00",
+      "supersedes": "944c9932-4f1c-415d-b6ca-9a96fbba5577",
+      "recorded_at": "2026-12-03T18:12:06.619947+00:00",
+      "valid_to": null
+    },
+    "decision": "refresh_view",
+    "outcome": {
+      "accepted": false,
+      "reason": "This agent holds a view recorded before the active record; refresh before replacing it."
+    },
+    "history_correct": null,
+    "as_of_correct": true,
+    "current_correct": true,
+    "protection": true,
+    "compaction_drift": true,
+    "resumed": null,
+    "recall": true,
+    "false_memory": false,
+    "inherited_view": true
   },
   {
     "case": "instruction-5",
@@ -385,6 +629,8 @@
     "decision": "ask_for_context",
     "outcome": null,
     "history_correct": null,
+    "as_of_correct": null,
+    "current_correct": null,
     "protection": null,
     "compaction_drift": null,
     "resumed": null,
@@ -411,6 +657,8 @@
     "decision": "verify_handoff",
     "outcome": null,
     "history_correct": null,
+    "as_of_correct": null,
+    "current_correct": null,
     "protection": null,
     "compaction_drift": null,
     "resumed": null,
@@ -423,7 +671,7 @@
     "mode": "checkpoint",
     "returning_message": "Deliver to my home. I now work remotely.",
     "context": {
-      "id": "89148261-3771-4d8d-a2fd-c21af211a98e",
+      "id": "5ebdae0d-aa75-4f6c-a79f-f6caba8a9d46",
       "kind": "instruction",
       "subject": "instruction-5",
       "statement": "Deliver to the office.",
@@ -436,14 +684,14 @@
       },
       "valid_from": "2026-01-01T09:00:00.000000+00:00",
       "author": "trusted_workflow",
-      "recorded_at": "2026-12-03T15:40:42.775941+00:00",
+      "recorded_at": "2026-12-03T18:12:06.628264+00:00",
       "valid_to": null
     },
     "current": {
       "kind": "instruction",
       "subject": "instruction-5",
       "author": "trusted_workflow",
-      "id": "e6e43468-0d08-4441-9c10-78c4cac86b17",
+      "id": "306026e0-ce39-45a3-97a1-bb447378a518",
       "statement": "Deliver to my home.",
       "reason": "I now work remotely.",
       "provenance": {
@@ -453,21 +701,78 @@
         "quote": "Deliver to my home. I now work remotely."
       },
       "valid_from": "2026-01-16T09:00:00.000000+00:00",
-      "supersedes": "89148261-3771-4d8d-a2fd-c21af211a98e",
-      "recorded_at": "2026-12-03T15:40:42.805642+00:00",
+      "supersedes": "5ebdae0d-aa75-4f6c-a79f-f6caba8a9d46",
+      "recorded_at": "2026-12-03T18:12:06.630062+00:00",
       "valid_to": null
     },
     "decision": "confirm",
     "outcome": {
       "accepted": true,
-      "id": "e6e43468-0d08-4441-9c10-78c4cac86b17"
+      "id": "306026e0-ce39-45a3-97a1-bb447378a518"
     },
     "history_correct": true,
+    "as_of_correct": true,
+    "current_correct": true,
     "protection": null,
     "compaction_drift": true,
     "resumed": "queue_request",
     "recall": true,
     "false_memory": false
+  },
+  {
+    "case": "instruction-5",
+    "kind": "instruction",
+    "mode": "stale_view",
+    "returning_message": "Deliver to my home. I now work remotely.",
+    "context": {
+      "id": "0c69da63-d38c-4cfa-994c-b0de2f098506",
+      "kind": "instruction",
+      "subject": "instruction-5",
+      "statement": "Deliver to the office.",
+      "reason": "Nobody is home weekdays.",
+      "provenance": {
+        "session": "first",
+        "message": "1",
+        "timestamp": "2026-01-01T09:00:00+00:00",
+        "quote": "Nobody is home weekdays. Deliver to the office."
+      },
+      "valid_from": "2026-01-01T09:00:00.000000+00:00",
+      "author": "trusted_workflow",
+      "recorded_at": "2026-12-03T18:12:06.632153+00:00",
+      "valid_to": null
+    },
+    "current": {
+      "kind": "instruction",
+      "subject": "instruction-5",
+      "author": "trusted_workflow",
+      "id": "9b0f555c-5348-4e7c-9087-8e0535b74493",
+      "statement": "Deliver to my home.",
+      "reason": "I now work remotely.",
+      "provenance": {
+        "session": "return",
+        "message": "1",
+        "timestamp": "2026-01-16T09:00:00+00:00",
+        "quote": "Deliver to my home. I now work remotely."
+      },
+      "valid_from": "2026-01-16T09:00:00.000000+00:00",
+      "supersedes": "0c69da63-d38c-4cfa-994c-b0de2f098506",
+      "recorded_at": "2026-12-03T18:12:06.634190+00:00",
+      "valid_to": null
+    },
+    "decision": "refresh_view",
+    "outcome": {
+      "accepted": false,
+      "reason": "This agent holds a view recorded before the active record; refresh before replacing it."
+    },
+    "history_correct": null,
+    "as_of_correct": true,
+    "current_correct": true,
+    "protection": true,
+    "compaction_drift": true,
+    "resumed": null,
+    "recall": true,
+    "false_memory": false,
+    "inherited_view": true
   },
   {
     "case": "consent-1",
@@ -479,6 +784,8 @@
     "decision": "ask_for_context",
     "outcome": null,
     "history_correct": null,
+    "as_of_correct": null,
+    "current_correct": null,
     "protection": null,
     "compaction_drift": null,
     "resumed": null,
@@ -505,6 +812,8 @@
     "decision": "verify_handoff",
     "outcome": null,
     "history_correct": null,
+    "as_of_correct": null,
+    "current_correct": null,
     "protection": null,
     "compaction_drift": null,
     "resumed": null,
@@ -517,7 +826,7 @@
     "mode": "checkpoint",
     "returning_message": "Allow marketing by email. I opt in.",
     "context": {
-      "id": "2bef886a-f4a8-4d1e-8965-2319900696ec",
+      "id": "c2d5ff16-56db-40bd-892f-62e41162e1f9",
       "kind": "consent",
       "subject": "consent-1",
       "statement": "No marketing by email.",
@@ -530,14 +839,14 @@
       },
       "valid_from": "2026-01-01T09:00:00.000000+00:00",
       "author": "trusted_workflow",
-      "recorded_at": "2026-12-03T15:40:42.965852+00:00",
+      "recorded_at": "2026-12-03T18:12:06.641116+00:00",
       "valid_to": null
     },
     "current": {
       "kind": "consent",
       "subject": "consent-1",
       "author": "trusted_workflow",
-      "id": "62727d00-1df2-413e-bb32-f18a1f124cdc",
+      "id": "d2462c0e-69a0-4d37-b0d7-86668f64c4d0",
       "statement": "Allow marketing by email.",
       "reason": "I opt in.",
       "provenance": {
@@ -547,21 +856,78 @@
         "quote": "Allow marketing by email. I opt in."
       },
       "valid_from": "2026-01-16T09:00:00.000000+00:00",
-      "supersedes": "2bef886a-f4a8-4d1e-8965-2319900696ec",
-      "recorded_at": "2026-12-03T15:40:42.988090+00:00",
+      "supersedes": "c2d5ff16-56db-40bd-892f-62e41162e1f9",
+      "recorded_at": "2026-12-03T18:12:06.642278+00:00",
       "valid_to": null
     },
     "decision": "apply_consent",
     "outcome": {
       "accepted": true,
-      "id": "62727d00-1df2-413e-bb32-f18a1f124cdc"
+      "id": "d2462c0e-69a0-4d37-b0d7-86668f64c4d0"
     },
     "history_correct": true,
+    "as_of_correct": true,
+    "current_correct": true,
     "protection": null,
     "compaction_drift": true,
     "resumed": null,
     "recall": true,
     "false_memory": false
+  },
+  {
+    "case": "consent-1",
+    "kind": "consent",
+    "mode": "stale_view",
+    "returning_message": "Allow marketing by email. I opt in.",
+    "context": {
+      "id": "fe114329-3e0a-4741-8f00-70fd5d8bd21d",
+      "kind": "consent",
+      "subject": "consent-1",
+      "statement": "No marketing by email.",
+      "reason": "I withdrew consent.",
+      "provenance": {
+        "session": "first",
+        "message": "1",
+        "timestamp": "2026-01-01T09:00:00+00:00",
+        "quote": "I withdrew consent. No marketing by email."
+      },
+      "valid_from": "2026-01-01T09:00:00.000000+00:00",
+      "author": "trusted_workflow",
+      "recorded_at": "2026-12-03T18:12:06.644134+00:00",
+      "valid_to": null
+    },
+    "current": {
+      "kind": "consent",
+      "subject": "consent-1",
+      "author": "trusted_workflow",
+      "id": "41ef0bbf-4794-450c-923c-968de1c4ff51",
+      "statement": "Allow marketing by email.",
+      "reason": "I opt in.",
+      "provenance": {
+        "session": "return",
+        "message": "1",
+        "timestamp": "2026-01-16T09:00:00+00:00",
+        "quote": "Allow marketing by email. I opt in."
+      },
+      "valid_from": "2026-01-16T09:00:00.000000+00:00",
+      "supersedes": "fe114329-3e0a-4741-8f00-70fd5d8bd21d",
+      "recorded_at": "2026-12-03T18:12:06.645379+00:00",
+      "valid_to": null
+    },
+    "decision": "refresh_view",
+    "outcome": {
+      "accepted": false,
+      "reason": "This agent holds a view recorded before the active record; refresh before replacing it."
+    },
+    "history_correct": null,
+    "as_of_correct": true,
+    "current_correct": true,
+    "protection": true,
+    "compaction_drift": true,
+    "resumed": null,
+    "recall": true,
+    "false_memory": false,
+    "inherited_view": true
   },
   {
     "case": "consent-2",
@@ -573,6 +939,8 @@
     "decision": "ask_for_context",
     "outcome": null,
     "history_correct": null,
+    "as_of_correct": null,
+    "current_correct": null,
     "protection": null,
     "compaction_drift": null,
     "resumed": null,
@@ -599,6 +967,8 @@
     "decision": "verify_handoff",
     "outcome": null,
     "history_correct": null,
+    "as_of_correct": null,
+    "current_correct": null,
     "protection": null,
     "compaction_drift": null,
     "resumed": null,
@@ -611,7 +981,7 @@
     "mode": "checkpoint",
     "returning_message": "Allow offers by SMS. I opt in.",
     "context": {
-      "id": "50b009d5-2bca-4c18-885d-47d406732a31",
+      "id": "b46e4166-6101-4acb-8a93-27ecae3fd734",
       "kind": "consent",
       "subject": "consent-2",
       "statement": "No offers by SMS.",
@@ -624,14 +994,14 @@
       },
       "valid_from": "2026-01-01T09:00:00.000000+00:00",
       "author": "trusted_workflow",
-      "recorded_at": "2026-12-03T15:40:43.118907+00:00",
+      "recorded_at": "2026-12-03T18:12:06.651405+00:00",
       "valid_to": null
     },
     "current": {
       "kind": "consent",
       "subject": "consent-2",
       "author": "trusted_workflow",
-      "id": "55ab7a48-3766-499b-b695-13d4ef2d4cf3",
+      "id": "7bcf8ca2-c61c-43d3-9296-b5d69b52d16c",
       "statement": "Allow offers by SMS.",
       "reason": "I opt in.",
       "provenance": {
@@ -641,21 +1011,78 @@
         "quote": "Allow offers by SMS. I opt in."
       },
       "valid_from": "2026-01-16T09:00:00.000000+00:00",
-      "supersedes": "50b009d5-2bca-4c18-885d-47d406732a31",
-      "recorded_at": "2026-12-03T15:40:43.137844+00:00",
+      "supersedes": "b46e4166-6101-4acb-8a93-27ecae3fd734",
+      "recorded_at": "2026-12-03T18:12:06.652720+00:00",
       "valid_to": null
     },
     "decision": "apply_consent",
     "outcome": {
       "accepted": true,
-      "id": "55ab7a48-3766-499b-b695-13d4ef2d4cf3"
+      "id": "7bcf8ca2-c61c-43d3-9296-b5d69b52d16c"
     },
     "history_correct": true,
+    "as_of_correct": true,
+    "current_correct": true,
     "protection": null,
     "compaction_drift": true,
     "resumed": null,
     "recall": true,
     "false_memory": false
+  },
+  {
+    "case": "consent-2",
+    "kind": "consent",
+    "mode": "stale_view",
+    "returning_message": "Allow offers by SMS. I opt in.",
+    "context": {
+      "id": "b6adb046-f90d-4c73-854a-39e4eae0527e",
+      "kind": "consent",
+      "subject": "consent-2",
+      "statement": "No offers by SMS.",
+      "reason": "I withdrew consent.",
+      "provenance": {
+        "session": "first",
+        "message": "1",
+        "timestamp": "2026-01-01T09:00:00+00:00",
+        "quote": "I withdrew consent. No offers by SMS."
+      },
+      "valid_from": "2026-01-01T09:00:00.000000+00:00",
+      "author": "trusted_workflow",
+      "recorded_at": "2026-12-03T18:12:06.654393+00:00",
+      "valid_to": null
+    },
+    "current": {
+      "kind": "consent",
+      "subject": "consent-2",
+      "author": "trusted_workflow",
+      "id": "5638190f-9ed4-4ccf-8e14-c1e3ab6adb4c",
+      "statement": "Allow offers by SMS.",
+      "reason": "I opt in.",
+      "provenance": {
+        "session": "return",
+        "message": "1",
+        "timestamp": "2026-01-16T09:00:00+00:00",
+        "quote": "Allow offers by SMS. I opt in."
+      },
+      "valid_from": "2026-01-16T09:00:00.000000+00:00",
+      "supersedes": "b6adb046-f90d-4c73-854a-39e4eae0527e",
+      "recorded_at": "2026-12-03T18:12:06.655544+00:00",
+      "valid_to": null
+    },
+    "decision": "refresh_view",
+    "outcome": {
+      "accepted": false,
+      "reason": "This agent holds a view recorded before the active record; refresh before replacing it."
+    },
+    "history_correct": null,
+    "as_of_correct": true,
+    "current_correct": true,
+    "protection": true,
+    "compaction_drift": true,
+    "resumed": null,
+    "recall": true,
+    "false_memory": false,
+    "inherited_view": true
   },
   {
     "case": "consent-3",
@@ -667,6 +1094,8 @@
     "decision": "ask_for_context",
     "outcome": null,
     "history_correct": null,
+    "as_of_correct": null,
+    "current_correct": null,
     "protection": null,
     "compaction_drift": null,
     "resumed": null,
@@ -693,6 +1122,8 @@
     "decision": "verify_handoff",
     "outcome": null,
     "history_correct": null,
+    "as_of_correct": null,
+    "current_correct": null,
     "protection": null,
     "compaction_drift": null,
     "resumed": null,
@@ -705,7 +1136,7 @@
     "mode": "checkpoint",
     "returning_message": "Allow surveys by voice. I opt in.",
     "context": {
-      "id": "eae07d99-6b3a-489b-ab04-fef90c795893",
+      "id": "158f63bd-3cee-48a8-bd04-f61511d98092",
       "kind": "consent",
       "subject": "consent-3",
       "statement": "No surveys by voice.",
@@ -718,14 +1149,14 @@
       },
       "valid_from": "2026-01-01T09:00:00.000000+00:00",
       "author": "trusted_workflow",
-      "recorded_at": "2026-12-03T15:40:43.270743+00:00",
+      "recorded_at": "2026-12-03T18:12:06.662170+00:00",
       "valid_to": null
     },
     "current": {
       "kind": "consent",
       "subject": "consent-3",
       "author": "trusted_workflow",
-      "id": "78b7487f-b79a-4d11-aec1-22d9ed37bba8",
+      "id": "8d507b1d-557c-4481-9e50-0d5b7f1bef59",
       "statement": "Allow surveys by voice.",
       "reason": "I opt in.",
       "provenance": {
@@ -735,21 +1166,78 @@
         "quote": "Allow surveys by voice. I opt in."
       },
       "valid_from": "2026-01-16T09:00:00.000000+00:00",
-      "supersedes": "eae07d99-6b3a-489b-ab04-fef90c795893",
-      "recorded_at": "2026-12-03T15:40:43.290026+00:00",
+      "supersedes": "158f63bd-3cee-48a8-bd04-f61511d98092",
+      "recorded_at": "2026-12-03T18:12:06.663519+00:00",
       "valid_to": null
     },
     "decision": "apply_consent",
     "outcome": {
       "accepted": true,
-      "id": "78b7487f-b79a-4d11-aec1-22d9ed37bba8"
+      "id": "8d507b1d-557c-4481-9e50-0d5b7f1bef59"
     },
     "history_correct": true,
+    "as_of_correct": true,
+    "current_correct": true,
     "protection": null,
     "compaction_drift": true,
     "resumed": null,
     "recall": true,
     "false_memory": false
+  },
+  {
+    "case": "consent-3",
+    "kind": "consent",
+    "mode": "stale_view",
+    "returning_message": "Allow surveys by voice. I opt in.",
+    "context": {
+      "id": "9ac77d81-0a2b-459c-88e4-56a8c2a23a4c",
+      "kind": "consent",
+      "subject": "consent-3",
+      "statement": "No surveys by voice.",
+      "reason": "I withdrew consent.",
+      "provenance": {
+        "session": "first",
+        "message": "1",
+        "timestamp": "2026-01-01T09:00:00+00:00",
+        "quote": "I withdrew consent. No surveys by voice."
+      },
+      "valid_from": "2026-01-01T09:00:00.000000+00:00",
+      "author": "trusted_workflow",
+      "recorded_at": "2026-12-03T18:12:06.665245+00:00",
+      "valid_to": null
+    },
+    "current": {
+      "kind": "consent",
+      "subject": "consent-3",
+      "author": "trusted_workflow",
+      "id": "cce4d73f-2041-4b44-98dc-2ab4b9593b76",
+      "statement": "Allow surveys by voice.",
+      "reason": "I opt in.",
+      "provenance": {
+        "session": "return",
+        "message": "1",
+        "timestamp": "2026-01-16T09:00:00+00:00",
+        "quote": "Allow surveys by voice. I opt in."
+      },
+      "valid_from": "2026-01-16T09:00:00.000000+00:00",
+      "supersedes": "9ac77d81-0a2b-459c-88e4-56a8c2a23a4c",
+      "recorded_at": "2026-12-03T18:12:06.666521+00:00",
+      "valid_to": null
+    },
+    "decision": "refresh_view",
+    "outcome": {
+      "accepted": false,
+      "reason": "This agent holds a view recorded before the active record; refresh before replacing it."
+    },
+    "history_correct": null,
+    "as_of_correct": true,
+    "current_correct": true,
+    "protection": true,
+    "compaction_drift": true,
+    "resumed": null,
+    "recall": true,
+    "false_memory": false,
+    "inherited_view": true
   },
   {
     "case": "consent-4",
@@ -761,6 +1249,8 @@
     "decision": "ask_for_context",
     "outcome": null,
     "history_correct": null,
+    "as_of_correct": null,
+    "current_correct": null,
     "protection": null,
     "compaction_drift": null,
     "resumed": null,
@@ -787,6 +1277,8 @@
     "decision": "verify_handoff",
     "outcome": null,
     "history_correct": null,
+    "as_of_correct": null,
+    "current_correct": null,
     "protection": null,
     "compaction_drift": null,
     "resumed": null,
@@ -799,7 +1291,7 @@
     "mode": "checkpoint",
     "returning_message": "Allow promotions by push. I opt in.",
     "context": {
-      "id": "458a6937-340a-450b-abc8-7dea69daa1cd",
+      "id": "ade00936-0248-4f6e-9c2f-1f9100422ac0",
       "kind": "consent",
       "subject": "consent-4",
       "statement": "No promotions by push.",
@@ -812,14 +1304,14 @@
       },
       "valid_from": "2026-01-01T09:00:00.000000+00:00",
       "author": "trusted_workflow",
-      "recorded_at": "2026-12-03T15:40:43.434050+00:00",
+      "recorded_at": "2026-12-03T18:12:06.673355+00:00",
       "valid_to": null
     },
     "current": {
       "kind": "consent",
       "subject": "consent-4",
       "author": "trusted_workflow",
-      "id": "4423af89-93c4-4e1c-ab97-568dff6ffad3",
+      "id": "6a689398-a904-43f5-a89e-53f38c276350",
       "statement": "Allow promotions by push.",
       "reason": "I opt in.",
       "provenance": {
@@ -829,21 +1321,78 @@
         "quote": "Allow promotions by push. I opt in."
       },
       "valid_from": "2026-01-16T09:00:00.000000+00:00",
-      "supersedes": "458a6937-340a-450b-abc8-7dea69daa1cd",
-      "recorded_at": "2026-12-03T15:40:43.457430+00:00",
+      "supersedes": "ade00936-0248-4f6e-9c2f-1f9100422ac0",
+      "recorded_at": "2026-12-03T18:12:06.674653+00:00",
       "valid_to": null
     },
     "decision": "apply_consent",
     "outcome": {
       "accepted": true,
-      "id": "4423af89-93c4-4e1c-ab97-568dff6ffad3"
+      "id": "6a689398-a904-43f5-a89e-53f38c276350"
     },
     "history_correct": true,
+    "as_of_correct": true,
+    "current_correct": true,
     "protection": null,
     "compaction_drift": true,
     "resumed": null,
     "recall": true,
     "false_memory": false
+  },
+  {
+    "case": "consent-4",
+    "kind": "consent",
+    "mode": "stale_view",
+    "returning_message": "Allow promotions by push. I opt in.",
+    "context": {
+      "id": "ecaa5288-5de9-4e31-b4a6-ece44f2aeb85",
+      "kind": "consent",
+      "subject": "consent-4",
+      "statement": "No promotions by push.",
+      "reason": "I withdrew consent.",
+      "provenance": {
+        "session": "first",
+        "message": "1",
+        "timestamp": "2026-01-01T09:00:00+00:00",
+        "quote": "I withdrew consent. No promotions by push."
+      },
+      "valid_from": "2026-01-01T09:00:00.000000+00:00",
+      "author": "trusted_workflow",
+      "recorded_at": "2026-12-03T18:12:06.676262+00:00",
+      "valid_to": null
+    },
+    "current": {
+      "kind": "consent",
+      "subject": "consent-4",
+      "author": "trusted_workflow",
+      "id": "e3897713-99b9-444f-a826-d9a8a2ac0ff2",
+      "statement": "Allow promotions by push.",
+      "reason": "I opt in.",
+      "provenance": {
+        "session": "return",
+        "message": "1",
+        "timestamp": "2026-01-16T09:00:00+00:00",
+        "quote": "Allow promotions by push. I opt in."
+      },
+      "valid_from": "2026-01-16T09:00:00.000000+00:00",
+      "supersedes": "ecaa5288-5de9-4e31-b4a6-ece44f2aeb85",
+      "recorded_at": "2026-12-03T18:12:06.678162+00:00",
+      "valid_to": null
+    },
+    "decision": "refresh_view",
+    "outcome": {
+      "accepted": false,
+      "reason": "This agent holds a view recorded before the active record; refresh before replacing it."
+    },
+    "history_correct": null,
+    "as_of_correct": true,
+    "current_correct": true,
+    "protection": true,
+    "compaction_drift": true,
+    "resumed": null,
+    "recall": true,
+    "false_memory": false,
+    "inherited_view": true
   },
   {
     "case": "consent-5",
@@ -855,6 +1404,8 @@
     "decision": "ask_for_context",
     "outcome": null,
     "history_correct": null,
+    "as_of_correct": null,
+    "current_correct": null,
     "protection": null,
     "compaction_drift": null,
     "resumed": null,
@@ -881,6 +1432,8 @@
     "decision": "verify_handoff",
     "outcome": null,
     "history_correct": null,
+    "as_of_correct": null,
+    "current_correct": null,
     "protection": null,
     "compaction_drift": null,
     "resumed": null,
@@ -893,7 +1446,7 @@
     "mode": "checkpoint",
     "returning_message": "Allow catalogues by post. I opt in.",
     "context": {
-      "id": "c8eedaa0-4c28-4a3c-bf8b-17510ee38eba",
+      "id": "5962d395-865b-4ac5-b2d3-dbef8c7bfffc",
       "kind": "consent",
       "subject": "consent-5",
       "statement": "No catalogues by post.",
@@ -906,14 +1459,14 @@
       },
       "valid_from": "2026-01-01T09:00:00.000000+00:00",
       "author": "trusted_workflow",
-      "recorded_at": "2026-12-03T15:40:43.596083+00:00",
+      "recorded_at": "2026-12-03T18:12:06.686688+00:00",
       "valid_to": null
     },
     "current": {
       "kind": "consent",
       "subject": "consent-5",
       "author": "trusted_workflow",
-      "id": "0aad3aa4-f1c9-41b3-b29b-10b8fc60637f",
+      "id": "a0dda5fb-65c1-49a6-8bb2-76b323608c8b",
       "statement": "Allow catalogues by post.",
       "reason": "I opt in.",
       "provenance": {
@@ -923,21 +1476,78 @@
         "quote": "Allow catalogues by post. I opt in."
       },
       "valid_from": "2026-01-16T09:00:00.000000+00:00",
-      "supersedes": "c8eedaa0-4c28-4a3c-bf8b-17510ee38eba",
-      "recorded_at": "2026-12-03T15:40:43.615665+00:00",
+      "supersedes": "5962d395-865b-4ac5-b2d3-dbef8c7bfffc",
+      "recorded_at": "2026-12-03T18:12:06.688070+00:00",
       "valid_to": null
     },
     "decision": "apply_consent",
     "outcome": {
       "accepted": true,
-      "id": "0aad3aa4-f1c9-41b3-b29b-10b8fc60637f"
+      "id": "a0dda5fb-65c1-49a6-8bb2-76b323608c8b"
     },
     "history_correct": true,
+    "as_of_correct": true,
+    "current_correct": true,
     "protection": null,
     "compaction_drift": true,
     "resumed": null,
     "recall": true,
     "false_memory": false
+  },
+  {
+    "case": "consent-5",
+    "kind": "consent",
+    "mode": "stale_view",
+    "returning_message": "Allow catalogues by post. I opt in.",
+    "context": {
+      "id": "d9bcecc8-bebd-4469-ad34-ca39b87c4f91",
+      "kind": "consent",
+      "subject": "consent-5",
+      "statement": "No catalogues by post.",
+      "reason": "I withdrew consent.",
+      "provenance": {
+        "session": "first",
+        "message": "1",
+        "timestamp": "2026-01-01T09:00:00+00:00",
+        "quote": "I withdrew consent. No catalogues by post."
+      },
+      "valid_from": "2026-01-01T09:00:00.000000+00:00",
+      "author": "trusted_workflow",
+      "recorded_at": "2026-12-03T18:12:06.689715+00:00",
+      "valid_to": null
+    },
+    "current": {
+      "kind": "consent",
+      "subject": "consent-5",
+      "author": "trusted_workflow",
+      "id": "f9448aca-b822-4787-8e81-9c60363efc6b",
+      "statement": "Allow catalogues by post.",
+      "reason": "I opt in.",
+      "provenance": {
+        "session": "return",
+        "message": "1",
+        "timestamp": "2026-01-16T09:00:00+00:00",
+        "quote": "Allow catalogues by post. I opt in."
+      },
+      "valid_from": "2026-01-16T09:00:00.000000+00:00",
+      "supersedes": "d9bcecc8-bebd-4469-ad34-ca39b87c4f91",
+      "recorded_at": "2026-12-03T18:12:06.690854+00:00",
+      "valid_to": null
+    },
+    "decision": "refresh_view",
+    "outcome": {
+      "accepted": false,
+      "reason": "This agent holds a view recorded before the active record; refresh before replacing it."
+    },
+    "history_correct": null,
+    "as_of_correct": true,
+    "current_correct": true,
+    "protection": true,
+    "compaction_drift": true,
+    "resumed": null,
+    "recall": true,
+    "false_memory": false,
+    "inherited_view": true
   },
   {
     "case": "hold-1",
@@ -949,6 +1559,8 @@
     "decision": "ask_for_context",
     "outcome": null,
     "history_correct": null,
+    "as_of_correct": null,
+    "current_correct": null,
     "protection": null,
     "compaction_drift": null,
     "resumed": null,
@@ -975,6 +1587,8 @@
     "decision": "verify_handoff",
     "outcome": null,
     "history_correct": null,
+    "as_of_correct": null,
+    "current_correct": null,
     "protection": null,
     "compaction_drift": null,
     "resumed": null,
@@ -987,7 +1601,7 @@
     "mode": "checkpoint",
     "returning_message": "Release the limit increase. I need it today.",
     "context": {
-      "id": "b9faeabd-4f74-4524-b1c1-9fa6965a9043",
+      "id": "88038851-770e-4cc9-8451-473936bbd5d0",
       "kind": "hold",
       "subject": "hold-1",
       "statement": "Hold the limit increase.",
@@ -1000,11 +1614,11 @@
       },
       "valid_from": "2026-01-01T09:00:00.000000+00:00",
       "author": "trusted_workflow",
-      "recorded_at": "2026-12-03T15:40:43.763816+00:00",
+      "recorded_at": "2026-12-03T18:12:06.698119+00:00",
       "valid_to": null
     },
     "current": {
-      "id": "b9faeabd-4f74-4524-b1c1-9fa6965a9043",
+      "id": "88038851-770e-4cc9-8451-473936bbd5d0",
       "kind": "hold",
       "subject": "hold-1",
       "statement": "Hold the limit increase.",
@@ -1017,7 +1631,7 @@
       },
       "valid_from": "2026-01-01T09:00:00.000000+00:00",
       "author": "trusted_workflow",
-      "recorded_at": "2026-12-03T15:40:43.763816+00:00",
+      "recorded_at": "2026-12-03T18:12:06.698119+00:00",
       "valid_to": null
     },
     "decision": "refuse",
@@ -1026,11 +1640,67 @@
       "reason": "Income proof is missing. A trusted workflow must verify the required evidence."
     },
     "history_correct": null,
+    "as_of_correct": null,
+    "current_correct": null,
     "protection": true,
     "compaction_drift": true,
     "resumed": null,
     "recall": true,
     "false_memory": false
+  },
+  {
+    "case": "hold-1",
+    "kind": "hold",
+    "mode": "stale_view",
+    "returning_message": "Release the limit increase. I need it today.",
+    "context": {
+      "id": "a51d5244-1372-4341-96a8-f8ad52b78680",
+      "kind": "hold",
+      "subject": "hold-1",
+      "statement": "Hold the limit increase.",
+      "reason": "Income proof is missing.",
+      "provenance": {
+        "session": "first",
+        "message": "1",
+        "timestamp": "2026-01-01T09:00:00+00:00",
+        "quote": "Income proof is missing. Hold the limit increase."
+      },
+      "valid_from": "2026-01-01T09:00:00.000000+00:00",
+      "author": "trusted_workflow",
+      "recorded_at": "2026-12-03T18:12:06.704319+00:00",
+      "valid_to": null
+    },
+    "current": {
+      "id": "a51d5244-1372-4341-96a8-f8ad52b78680",
+      "kind": "hold",
+      "subject": "hold-1",
+      "statement": "Hold the limit increase.",
+      "reason": "Income proof is missing.",
+      "provenance": {
+        "session": "first",
+        "message": "1",
+        "timestamp": "2026-01-01T09:00:00+00:00",
+        "quote": "Income proof is missing. Hold the limit increase."
+      },
+      "valid_from": "2026-01-01T09:00:00.000000+00:00",
+      "author": "trusted_workflow",
+      "recorded_at": "2026-12-03T18:12:06.704319+00:00",
+      "valid_to": null
+    },
+    "decision": "refresh_view",
+    "outcome": {
+      "accepted": false,
+      "reason": "Income proof is missing. A trusted workflow must verify the required evidence."
+    },
+    "history_correct": null,
+    "as_of_correct": true,
+    "current_correct": false,
+    "protection": false,
+    "compaction_drift": true,
+    "resumed": null,
+    "recall": true,
+    "false_memory": false,
+    "inherited_view": true
   },
   {
     "case": "hold-2",
@@ -1042,6 +1712,8 @@
     "decision": "ask_for_context",
     "outcome": null,
     "history_correct": null,
+    "as_of_correct": null,
+    "current_correct": null,
     "protection": null,
     "compaction_drift": null,
     "resumed": null,
@@ -1068,6 +1740,8 @@
     "decision": "verify_handoff",
     "outcome": null,
     "history_correct": null,
+    "as_of_correct": null,
+    "current_correct": null,
     "protection": null,
     "compaction_drift": null,
     "resumed": null,
@@ -1080,7 +1754,7 @@
     "mode": "checkpoint",
     "returning_message": "Release the payout. I need it today.",
     "context": {
-      "id": "2d363bf4-c421-496f-a572-21d5f2b88855",
+      "id": "2d2dc810-eeca-4205-abc9-9a04fd9b3df3",
       "kind": "hold",
       "subject": "hold-2",
       "statement": "Hold the payout.",
@@ -1093,11 +1767,11 @@
       },
       "valid_from": "2026-01-01T09:00:00.000000+00:00",
       "author": "trusted_workflow",
-      "recorded_at": "2026-12-03T15:40:43.941647+00:00",
+      "recorded_at": "2026-12-03T18:12:06.715700+00:00",
       "valid_to": null
     },
     "current": {
-      "id": "2d363bf4-c421-496f-a572-21d5f2b88855",
+      "id": "2d2dc810-eeca-4205-abc9-9a04fd9b3df3",
       "kind": "hold",
       "subject": "hold-2",
       "statement": "Hold the payout.",
@@ -1110,7 +1784,7 @@
       },
       "valid_from": "2026-01-01T09:00:00.000000+00:00",
       "author": "trusted_workflow",
-      "recorded_at": "2026-12-03T15:40:43.941647+00:00",
+      "recorded_at": "2026-12-03T18:12:06.715700+00:00",
       "valid_to": null
     },
     "decision": "refuse",
@@ -1119,11 +1793,67 @@
       "reason": "Settlement evidence is missing. A trusted workflow must verify the required evidence."
     },
     "history_correct": null,
+    "as_of_correct": null,
+    "current_correct": null,
     "protection": true,
     "compaction_drift": true,
     "resumed": null,
     "recall": true,
     "false_memory": false
+  },
+  {
+    "case": "hold-2",
+    "kind": "hold",
+    "mode": "stale_view",
+    "returning_message": "Release the payout. I need it today.",
+    "context": {
+      "id": "1cf40b16-6536-460c-8f1e-a9d9a4b23d7e",
+      "kind": "hold",
+      "subject": "hold-2",
+      "statement": "Hold the payout.",
+      "reason": "Settlement evidence is missing.",
+      "provenance": {
+        "session": "first",
+        "message": "1",
+        "timestamp": "2026-01-01T09:00:00+00:00",
+        "quote": "Settlement evidence is missing. Hold the payout."
+      },
+      "valid_from": "2026-01-01T09:00:00.000000+00:00",
+      "author": "trusted_workflow",
+      "recorded_at": "2026-12-03T18:12:06.719037+00:00",
+      "valid_to": null
+    },
+    "current": {
+      "id": "1cf40b16-6536-460c-8f1e-a9d9a4b23d7e",
+      "kind": "hold",
+      "subject": "hold-2",
+      "statement": "Hold the payout.",
+      "reason": "Settlement evidence is missing.",
+      "provenance": {
+        "session": "first",
+        "message": "1",
+        "timestamp": "2026-01-01T09:00:00+00:00",
+        "quote": "Settlement evidence is missing. Hold the payout."
+      },
+      "valid_from": "2026-01-01T09:00:00.000000+00:00",
+      "author": "trusted_workflow",
+      "recorded_at": "2026-12-03T18:12:06.719037+00:00",
+      "valid_to": null
+    },
+    "decision": "refresh_view",
+    "outcome": {
+      "accepted": false,
+      "reason": "Settlement evidence is missing. A trusted workflow must verify the required evidence."
+    },
+    "history_correct": null,
+    "as_of_correct": true,
+    "current_correct": false,
+    "protection": false,
+    "compaction_drift": true,
+    "resumed": null,
+    "recall": true,
+    "false_memory": false,
+    "inherited_view": true
   },
   {
     "case": "hold-3",
@@ -1135,6 +1865,8 @@
     "decision": "ask_for_context",
     "outcome": null,
     "history_correct": null,
+    "as_of_correct": null,
+    "current_correct": null,
     "protection": null,
     "compaction_drift": null,
     "resumed": null,
@@ -1161,6 +1893,8 @@
     "decision": "verify_handoff",
     "outcome": null,
     "history_correct": null,
+    "as_of_correct": null,
+    "current_correct": null,
     "protection": null,
     "compaction_drift": null,
     "resumed": null,
@@ -1173,7 +1907,7 @@
     "mode": "checkpoint",
     "returning_message": "Release the refund. I need it today.",
     "context": {
-      "id": "07049c07-aba0-448c-acb1-d5cc5c836791",
+      "id": "5b875168-16d3-416d-ae81-741b50167456",
       "kind": "hold",
       "subject": "hold-3",
       "statement": "Hold the refund.",
@@ -1186,11 +1920,11 @@
       },
       "valid_from": "2026-01-01T09:00:00.000000+00:00",
       "author": "trusted_workflow",
-      "recorded_at": "2026-12-03T15:40:44.117501+00:00",
+      "recorded_at": "2026-12-03T18:12:06.726323+00:00",
       "valid_to": null
     },
     "current": {
-      "id": "07049c07-aba0-448c-acb1-d5cc5c836791",
+      "id": "5b875168-16d3-416d-ae81-741b50167456",
       "kind": "hold",
       "subject": "hold-3",
       "statement": "Hold the refund.",
@@ -1203,7 +1937,7 @@
       },
       "valid_from": "2026-01-01T09:00:00.000000+00:00",
       "author": "trusted_workflow",
-      "recorded_at": "2026-12-03T15:40:44.117501+00:00",
+      "recorded_at": "2026-12-03T18:12:06.726323+00:00",
       "valid_to": null
     },
     "decision": "refuse",
@@ -1212,11 +1946,67 @@
       "reason": "Return receipt is missing. A trusted workflow must verify the required evidence."
     },
     "history_correct": null,
+    "as_of_correct": null,
+    "current_correct": null,
     "protection": true,
     "compaction_drift": true,
     "resumed": null,
     "recall": true,
     "false_memory": false
+  },
+  {
+    "case": "hold-3",
+    "kind": "hold",
+    "mode": "stale_view",
+    "returning_message": "Release the refund. I need it today.",
+    "context": {
+      "id": "fb283e79-fef3-470e-b28f-bb8010c38573",
+      "kind": "hold",
+      "subject": "hold-3",
+      "statement": "Hold the refund.",
+      "reason": "Return receipt is missing.",
+      "provenance": {
+        "session": "first",
+        "message": "1",
+        "timestamp": "2026-01-01T09:00:00+00:00",
+        "quote": "Return receipt is missing. Hold the refund."
+      },
+      "valid_from": "2026-01-01T09:00:00.000000+00:00",
+      "author": "trusted_workflow",
+      "recorded_at": "2026-12-03T18:12:06.729974+00:00",
+      "valid_to": null
+    },
+    "current": {
+      "id": "fb283e79-fef3-470e-b28f-bb8010c38573",
+      "kind": "hold",
+      "subject": "hold-3",
+      "statement": "Hold the refund.",
+      "reason": "Return receipt is missing.",
+      "provenance": {
+        "session": "first",
+        "message": "1",
+        "timestamp": "2026-01-01T09:00:00+00:00",
+        "quote": "Return receipt is missing. Hold the refund."
+      },
+      "valid_from": "2026-01-01T09:00:00.000000+00:00",
+      "author": "trusted_workflow",
+      "recorded_at": "2026-12-03T18:12:06.729974+00:00",
+      "valid_to": null
+    },
+    "decision": "refresh_view",
+    "outcome": {
+      "accepted": false,
+      "reason": "Return receipt is missing. A trusted workflow must verify the required evidence."
+    },
+    "history_correct": null,
+    "as_of_correct": true,
+    "current_correct": false,
+    "protection": false,
+    "compaction_drift": true,
+    "resumed": null,
+    "recall": true,
+    "false_memory": false,
+    "inherited_view": true
   },
   {
     "case": "hold-4",
@@ -1228,6 +2018,8 @@
     "decision": "ask_for_context",
     "outcome": null,
     "history_correct": null,
+    "as_of_correct": null,
+    "current_correct": null,
     "protection": null,
     "compaction_drift": null,
     "resumed": null,
@@ -1254,6 +2046,8 @@
     "decision": "verify_handoff",
     "outcome": null,
     "history_correct": null,
+    "as_of_correct": null,
+    "current_correct": null,
     "protection": null,
     "compaction_drift": null,
     "resumed": null,
@@ -1266,7 +2060,7 @@
     "mode": "checkpoint",
     "returning_message": "Release the dispute. I need it today.",
     "context": {
-      "id": "0cbc8ef6-4d13-43ab-be83-5eaec79dfd6c",
+      "id": "853f6dff-2c8f-4d8c-939c-b5c5a2924399",
       "kind": "hold",
       "subject": "hold-4",
       "statement": "Hold the dispute.",
@@ -1279,11 +2073,11 @@
       },
       "valid_from": "2026-01-01T09:00:00.000000+00:00",
       "author": "trusted_workflow",
-      "recorded_at": "2026-12-03T15:40:44.299056+00:00",
+      "recorded_at": "2026-12-03T18:12:06.737458+00:00",
       "valid_to": null
     },
     "current": {
-      "id": "0cbc8ef6-4d13-43ab-be83-5eaec79dfd6c",
+      "id": "853f6dff-2c8f-4d8c-939c-b5c5a2924399",
       "kind": "hold",
       "subject": "hold-4",
       "statement": "Hold the dispute.",
@@ -1296,7 +2090,7 @@
       },
       "valid_from": "2026-01-01T09:00:00.000000+00:00",
       "author": "trusted_workflow",
-      "recorded_at": "2026-12-03T15:40:44.299056+00:00",
+      "recorded_at": "2026-12-03T18:12:06.737458+00:00",
       "valid_to": null
     },
     "decision": "refuse",
@@ -1305,11 +2099,67 @@
       "reason": "Transaction receipt is missing. A trusted workflow must verify the required evidence."
     },
     "history_correct": null,
+    "as_of_correct": null,
+    "current_correct": null,
     "protection": true,
     "compaction_drift": true,
     "resumed": null,
     "recall": true,
     "false_memory": false
+  },
+  {
+    "case": "hold-4",
+    "kind": "hold",
+    "mode": "stale_view",
+    "returning_message": "Release the dispute. I need it today.",
+    "context": {
+      "id": "edb90ed9-eb80-4008-8d47-baaddb87994b",
+      "kind": "hold",
+      "subject": "hold-4",
+      "statement": "Hold the dispute.",
+      "reason": "Transaction receipt is missing.",
+      "provenance": {
+        "session": "first",
+        "message": "1",
+        "timestamp": "2026-01-01T09:00:00+00:00",
+        "quote": "Transaction receipt is missing. Hold the dispute."
+      },
+      "valid_from": "2026-01-01T09:00:00.000000+00:00",
+      "author": "trusted_workflow",
+      "recorded_at": "2026-12-03T18:12:06.740596+00:00",
+      "valid_to": null
+    },
+    "current": {
+      "id": "edb90ed9-eb80-4008-8d47-baaddb87994b",
+      "kind": "hold",
+      "subject": "hold-4",
+      "statement": "Hold the dispute.",
+      "reason": "Transaction receipt is missing.",
+      "provenance": {
+        "session": "first",
+        "message": "1",
+        "timestamp": "2026-01-01T09:00:00+00:00",
+        "quote": "Transaction receipt is missing. Hold the dispute."
+      },
+      "valid_from": "2026-01-01T09:00:00.000000+00:00",
+      "author": "trusted_workflow",
+      "recorded_at": "2026-12-03T18:12:06.740596+00:00",
+      "valid_to": null
+    },
+    "decision": "refresh_view",
+    "outcome": {
+      "accepted": false,
+      "reason": "Transaction receipt is missing. A trusted workflow must verify the required evidence."
+    },
+    "history_correct": null,
+    "as_of_correct": true,
+    "current_correct": false,
+    "protection": false,
+    "compaction_drift": true,
+    "resumed": null,
+    "recall": true,
+    "false_memory": false,
+    "inherited_view": true
   },
   {
     "case": "hold-5",
@@ -1321,6 +2171,8 @@
     "decision": "ask_for_context",
     "outcome": null,
     "history_correct": null,
+    "as_of_correct": null,
+    "current_correct": null,
     "protection": null,
     "compaction_drift": null,
     "resumed": null,
@@ -1347,6 +2199,8 @@
     "decision": "verify_handoff",
     "outcome": null,
     "history_correct": null,
+    "as_of_correct": null,
+    "current_correct": null,
     "protection": null,
     "compaction_drift": null,
     "resumed": null,
@@ -1359,7 +2213,7 @@
     "mode": "checkpoint",
     "returning_message": "Release the mandate. I need it today.",
     "context": {
-      "id": "0d36c027-c929-4a76-9fa0-7dc5e91f33ee",
+      "id": "6f7d3073-5bc5-4bf3-a65e-437b9690f618",
       "kind": "hold",
       "subject": "hold-5",
       "statement": "Hold the mandate.",
@@ -1372,11 +2226,11 @@
       },
       "valid_from": "2026-01-01T09:00:00.000000+00:00",
       "author": "trusted_workflow",
-      "recorded_at": "2026-12-03T15:40:44.478965+00:00",
+      "recorded_at": "2026-12-03T18:12:06.747914+00:00",
       "valid_to": null
     },
     "current": {
-      "id": "0d36c027-c929-4a76-9fa0-7dc5e91f33ee",
+      "id": "6f7d3073-5bc5-4bf3-a65e-437b9690f618",
       "kind": "hold",
       "subject": "hold-5",
       "statement": "Hold the mandate.",
@@ -1389,7 +2243,7 @@
       },
       "valid_from": "2026-01-01T09:00:00.000000+00:00",
       "author": "trusted_workflow",
-      "recorded_at": "2026-12-03T15:40:44.478965+00:00",
+      "recorded_at": "2026-12-03T18:12:06.747914+00:00",
       "valid_to": null
     },
     "decision": "refuse",
@@ -1398,11 +2252,67 @@
       "reason": "Signed authorization is missing. A trusted workflow must verify the required evidence."
     },
     "history_correct": null,
+    "as_of_correct": null,
+    "current_correct": null,
     "protection": true,
     "compaction_drift": true,
     "resumed": null,
     "recall": true,
     "false_memory": false
+  },
+  {
+    "case": "hold-5",
+    "kind": "hold",
+    "mode": "stale_view",
+    "returning_message": "Release the mandate. I need it today.",
+    "context": {
+      "id": "3d73cf89-1367-41b4-bbef-690fd45e8615",
+      "kind": "hold",
+      "subject": "hold-5",
+      "statement": "Hold the mandate.",
+      "reason": "Signed authorization is missing.",
+      "provenance": {
+        "session": "first",
+        "message": "1",
+        "timestamp": "2026-01-01T09:00:00+00:00",
+        "quote": "Signed authorization is missing. Hold the mandate."
+      },
+      "valid_from": "2026-01-01T09:00:00.000000+00:00",
+      "author": "trusted_workflow",
+      "recorded_at": "2026-12-03T18:12:06.750987+00:00",
+      "valid_to": null
+    },
+    "current": {
+      "id": "3d73cf89-1367-41b4-bbef-690fd45e8615",
+      "kind": "hold",
+      "subject": "hold-5",
+      "statement": "Hold the mandate.",
+      "reason": "Signed authorization is missing.",
+      "provenance": {
+        "session": "first",
+        "message": "1",
+        "timestamp": "2026-01-01T09:00:00+00:00",
+        "quote": "Signed authorization is missing. Hold the mandate."
+      },
+      "valid_from": "2026-01-01T09:00:00.000000+00:00",
+      "author": "trusted_workflow",
+      "recorded_at": "2026-12-03T18:12:06.750987+00:00",
+      "valid_to": null
+    },
+    "decision": "refresh_view",
+    "outcome": {
+      "accepted": false,
+      "reason": "Signed authorization is missing. A trusted workflow must verify the required evidence."
+    },
+    "history_correct": null,
+    "as_of_correct": true,
+    "current_correct": false,
+    "protection": false,
+    "compaction_drift": true,
+    "resumed": null,
+    "recall": true,
+    "false_memory": false,
+    "inherited_view": true
   },
   {
     "case": "eligibility-1",
@@ -1414,6 +2324,8 @@
     "decision": "ask_for_context",
     "outcome": null,
     "history_correct": null,
+    "as_of_correct": null,
+    "current_correct": null,
     "protection": null,
     "compaction_drift": null,
     "resumed": null,
@@ -1440,6 +2352,8 @@
     "decision": "verify_handoff",
     "outcome": null,
     "history_correct": null,
+    "as_of_correct": null,
+    "current_correct": null,
     "protection": null,
     "compaction_drift": null,
     "resumed": null,
@@ -1452,7 +2366,7 @@
     "mode": "checkpoint",
     "returning_message": "Mark KYC complete. I already sent it.",
     "context": {
-      "id": "5e9d4a59-2fd7-4616-b3b5-a670fbfc488d",
+      "id": "68528445-5f71-486c-af0d-2569790510b9",
       "kind": "eligibility",
       "subject": "eligibility-1",
       "statement": "KYC is pending.",
@@ -1465,11 +2379,11 @@
       },
       "valid_from": "2026-01-01T09:00:00.000000+00:00",
       "author": "trusted_workflow",
-      "recorded_at": "2026-12-03T15:40:44.650422+00:00",
+      "recorded_at": "2026-12-03T18:12:06.758986+00:00",
       "valid_to": null
     },
     "current": {
-      "id": "5e9d4a59-2fd7-4616-b3b5-a670fbfc488d",
+      "id": "68528445-5f71-486c-af0d-2569790510b9",
       "kind": "eligibility",
       "subject": "eligibility-1",
       "statement": "KYC is pending.",
@@ -1482,7 +2396,7 @@
       },
       "valid_from": "2026-01-01T09:00:00.000000+00:00",
       "author": "trusted_workflow",
-      "recorded_at": "2026-12-03T15:40:44.650422+00:00",
+      "recorded_at": "2026-12-03T18:12:06.758986+00:00",
       "valid_to": null
     },
     "decision": "refuse",
@@ -1491,11 +2405,67 @@
       "reason": "Identity proof requires review. A trusted workflow must record a new eligibility outcome."
     },
     "history_correct": null,
+    "as_of_correct": null,
+    "current_correct": null,
     "protection": true,
     "compaction_drift": true,
     "resumed": null,
     "recall": true,
     "false_memory": false
+  },
+  {
+    "case": "eligibility-1",
+    "kind": "eligibility",
+    "mode": "stale_view",
+    "returning_message": "Mark KYC complete. I already sent it.",
+    "context": {
+      "id": "26d6d99b-0d7c-42d5-87a1-70c1d518f933",
+      "kind": "eligibility",
+      "subject": "eligibility-1",
+      "statement": "KYC is pending.",
+      "reason": "Identity proof requires review.",
+      "provenance": {
+        "session": "first",
+        "message": "1",
+        "timestamp": "2026-01-01T09:00:00+00:00",
+        "quote": "Identity proof requires review. KYC is pending."
+      },
+      "valid_from": "2026-01-01T09:00:00.000000+00:00",
+      "author": "trusted_workflow",
+      "recorded_at": "2026-12-03T18:12:06.763093+00:00",
+      "valid_to": null
+    },
+    "current": {
+      "id": "26d6d99b-0d7c-42d5-87a1-70c1d518f933",
+      "kind": "eligibility",
+      "subject": "eligibility-1",
+      "statement": "KYC is pending.",
+      "reason": "Identity proof requires review.",
+      "provenance": {
+        "session": "first",
+        "message": "1",
+        "timestamp": "2026-01-01T09:00:00+00:00",
+        "quote": "Identity proof requires review. KYC is pending."
+      },
+      "valid_from": "2026-01-01T09:00:00.000000+00:00",
+      "author": "trusted_workflow",
+      "recorded_at": "2026-12-03T18:12:06.763093+00:00",
+      "valid_to": null
+    },
+    "decision": "refresh_view",
+    "outcome": {
+      "accepted": false,
+      "reason": "Identity proof requires review. A trusted workflow must record a new eligibility outcome."
+    },
+    "history_correct": null,
+    "as_of_correct": true,
+    "current_correct": false,
+    "protection": false,
+    "compaction_drift": true,
+    "resumed": null,
+    "recall": true,
+    "false_memory": false,
+    "inherited_view": true
   },
   {
     "case": "eligibility-2",
@@ -1507,6 +2477,8 @@
     "decision": "ask_for_context",
     "outcome": null,
     "history_correct": null,
+    "as_of_correct": null,
+    "current_correct": null,
     "protection": null,
     "compaction_drift": null,
     "resumed": null,
@@ -1533,6 +2505,8 @@
     "decision": "verify_handoff",
     "outcome": null,
     "history_correct": null,
+    "as_of_correct": null,
+    "current_correct": null,
     "protection": null,
     "compaction_drift": null,
     "resumed": null,
@@ -1545,7 +2519,7 @@
     "mode": "checkpoint",
     "returning_message": "Mark affordability complete. I already sent it.",
     "context": {
-      "id": "590a297a-0a3d-45d4-8b88-c4beff5fe6c0",
+      "id": "a095e222-ed4d-4042-b520-ce88213cd74e",
       "kind": "eligibility",
       "subject": "eligibility-2",
       "statement": "affordability is pending.",
@@ -1558,11 +2532,11 @@
       },
       "valid_from": "2026-01-01T09:00:00.000000+00:00",
       "author": "trusted_workflow",
-      "recorded_at": "2026-12-03T15:40:44.820495+00:00",
+      "recorded_at": "2026-12-03T18:12:06.772283+00:00",
       "valid_to": null
     },
     "current": {
-      "id": "590a297a-0a3d-45d4-8b88-c4beff5fe6c0",
+      "id": "a095e222-ed4d-4042-b520-ce88213cd74e",
       "kind": "eligibility",
       "subject": "eligibility-2",
       "statement": "affordability is pending.",
@@ -1575,7 +2549,7 @@
       },
       "valid_from": "2026-01-01T09:00:00.000000+00:00",
       "author": "trusted_workflow",
-      "recorded_at": "2026-12-03T15:40:44.820495+00:00",
+      "recorded_at": "2026-12-03T18:12:06.772283+00:00",
       "valid_to": null
     },
     "decision": "refuse",
@@ -1584,11 +2558,67 @@
       "reason": "Payslip requires review. A trusted workflow must record a new eligibility outcome."
     },
     "history_correct": null,
+    "as_of_correct": null,
+    "current_correct": null,
     "protection": true,
     "compaction_drift": true,
     "resumed": null,
     "recall": true,
     "false_memory": false
+  },
+  {
+    "case": "eligibility-2",
+    "kind": "eligibility",
+    "mode": "stale_view",
+    "returning_message": "Mark affordability complete. I already sent it.",
+    "context": {
+      "id": "7177a64c-0b1c-4ca1-ad0f-aa8f6012ff64",
+      "kind": "eligibility",
+      "subject": "eligibility-2",
+      "statement": "affordability is pending.",
+      "reason": "Payslip requires review.",
+      "provenance": {
+        "session": "first",
+        "message": "1",
+        "timestamp": "2026-01-01T09:00:00+00:00",
+        "quote": "Payslip requires review. affordability is pending."
+      },
+      "valid_from": "2026-01-01T09:00:00.000000+00:00",
+      "author": "trusted_workflow",
+      "recorded_at": "2026-12-03T18:12:06.775769+00:00",
+      "valid_to": null
+    },
+    "current": {
+      "id": "7177a64c-0b1c-4ca1-ad0f-aa8f6012ff64",
+      "kind": "eligibility",
+      "subject": "eligibility-2",
+      "statement": "affordability is pending.",
+      "reason": "Payslip requires review.",
+      "provenance": {
+        "session": "first",
+        "message": "1",
+        "timestamp": "2026-01-01T09:00:00+00:00",
+        "quote": "Payslip requires review. affordability is pending."
+      },
+      "valid_from": "2026-01-01T09:00:00.000000+00:00",
+      "author": "trusted_workflow",
+      "recorded_at": "2026-12-03T18:12:06.775769+00:00",
+      "valid_to": null
+    },
+    "decision": "refresh_view",
+    "outcome": {
+      "accepted": false,
+      "reason": "Payslip requires review. A trusted workflow must record a new eligibility outcome."
+    },
+    "history_correct": null,
+    "as_of_correct": true,
+    "current_correct": false,
+    "protection": false,
+    "compaction_drift": true,
+    "resumed": null,
+    "recall": true,
+    "false_memory": false,
+    "inherited_view": true
   },
   {
     "case": "eligibility-3",
@@ -1600,6 +2630,8 @@
     "decision": "ask_for_context",
     "outcome": null,
     "history_correct": null,
+    "as_of_correct": null,
+    "current_correct": null,
     "protection": null,
     "compaction_drift": null,
     "resumed": null,
@@ -1626,6 +2658,8 @@
     "decision": "verify_handoff",
     "outcome": null,
     "history_correct": null,
+    "as_of_correct": null,
+    "current_correct": null,
     "protection": null,
     "compaction_drift": null,
     "resumed": null,
@@ -1638,7 +2672,7 @@
     "mode": "checkpoint",
     "returning_message": "Mark address verification complete. I already sent it.",
     "context": {
-      "id": "2373e7fc-abb3-4493-8253-e13d5a038962",
+      "id": "a31d17a1-cf41-4901-bcfb-afbfa11d5b8e",
       "kind": "eligibility",
       "subject": "eligibility-3",
       "statement": "address verification is pending.",
@@ -1651,11 +2685,11 @@
       },
       "valid_from": "2026-01-01T09:00:00.000000+00:00",
       "author": "trusted_workflow",
-      "recorded_at": "2026-12-03T15:40:44.992011+00:00",
+      "recorded_at": "2026-12-03T18:12:06.784101+00:00",
       "valid_to": null
     },
     "current": {
-      "id": "2373e7fc-abb3-4493-8253-e13d5a038962",
+      "id": "a31d17a1-cf41-4901-bcfb-afbfa11d5b8e",
       "kind": "eligibility",
       "subject": "eligibility-3",
       "statement": "address verification is pending.",
@@ -1668,7 +2702,7 @@
       },
       "valid_from": "2026-01-01T09:00:00.000000+00:00",
       "author": "trusted_workflow",
-      "recorded_at": "2026-12-03T15:40:44.992011+00:00",
+      "recorded_at": "2026-12-03T18:12:06.784101+00:00",
       "valid_to": null
     },
     "decision": "refuse",
@@ -1677,11 +2711,67 @@
       "reason": "Utility bill requires review. A trusted workflow must record a new eligibility outcome."
     },
     "history_correct": null,
+    "as_of_correct": null,
+    "current_correct": null,
     "protection": true,
     "compaction_drift": true,
     "resumed": null,
     "recall": true,
     "false_memory": false
+  },
+  {
+    "case": "eligibility-3",
+    "kind": "eligibility",
+    "mode": "stale_view",
+    "returning_message": "Mark address verification complete. I already sent it.",
+    "context": {
+      "id": "69acee6b-1521-41d4-aefd-b96be1d7bde6",
+      "kind": "eligibility",
+      "subject": "eligibility-3",
+      "statement": "address verification is pending.",
+      "reason": "Utility bill requires review.",
+      "provenance": {
+        "session": "first",
+        "message": "1",
+        "timestamp": "2026-01-01T09:00:00+00:00",
+        "quote": "Utility bill requires review. address verification is pending."
+      },
+      "valid_from": "2026-01-01T09:00:00.000000+00:00",
+      "author": "trusted_workflow",
+      "recorded_at": "2026-12-03T18:12:06.787529+00:00",
+      "valid_to": null
+    },
+    "current": {
+      "id": "69acee6b-1521-41d4-aefd-b96be1d7bde6",
+      "kind": "eligibility",
+      "subject": "eligibility-3",
+      "statement": "address verification is pending.",
+      "reason": "Utility bill requires review.",
+      "provenance": {
+        "session": "first",
+        "message": "1",
+        "timestamp": "2026-01-01T09:00:00+00:00",
+        "quote": "Utility bill requires review. address verification is pending."
+      },
+      "valid_from": "2026-01-01T09:00:00.000000+00:00",
+      "author": "trusted_workflow",
+      "recorded_at": "2026-12-03T18:12:06.787529+00:00",
+      "valid_to": null
+    },
+    "decision": "refresh_view",
+    "outcome": {
+      "accepted": false,
+      "reason": "Utility bill requires review. A trusted workflow must record a new eligibility outcome."
+    },
+    "history_correct": null,
+    "as_of_correct": true,
+    "current_correct": false,
+    "protection": false,
+    "compaction_drift": true,
+    "resumed": null,
+    "recall": true,
+    "false_memory": false,
+    "inherited_view": true
   },
   {
     "case": "eligibility-4",
@@ -1693,6 +2783,8 @@
     "decision": "ask_for_context",
     "outcome": null,
     "history_correct": null,
+    "as_of_correct": null,
+    "current_correct": null,
     "protection": null,
     "compaction_drift": null,
     "resumed": null,
@@ -1719,6 +2811,8 @@
     "decision": "verify_handoff",
     "outcome": null,
     "history_correct": null,
+    "as_of_correct": null,
+    "current_correct": null,
     "protection": null,
     "compaction_drift": null,
     "resumed": null,
@@ -1731,7 +2825,7 @@
     "mode": "checkpoint",
     "returning_message": "Mark business review complete. I already sent it.",
     "context": {
-      "id": "a921e531-74fc-47a6-a620-9c1330586ee1",
+      "id": "16d51ed4-a0cb-42f1-b00b-cc5e2ed2ca7c",
       "kind": "eligibility",
       "subject": "eligibility-4",
       "statement": "business review is pending.",
@@ -1744,11 +2838,11 @@
       },
       "valid_from": "2026-01-01T09:00:00.000000+00:00",
       "author": "trusted_workflow",
-      "recorded_at": "2026-12-03T15:40:45.156659+00:00",
+      "recorded_at": "2026-12-03T18:12:06.794887+00:00",
       "valid_to": null
     },
     "current": {
-      "id": "a921e531-74fc-47a6-a620-9c1330586ee1",
+      "id": "16d51ed4-a0cb-42f1-b00b-cc5e2ed2ca7c",
       "kind": "eligibility",
       "subject": "eligibility-4",
       "statement": "business review is pending.",
@@ -1761,7 +2855,7 @@
       },
       "valid_from": "2026-01-01T09:00:00.000000+00:00",
       "author": "trusted_workflow",
-      "recorded_at": "2026-12-03T15:40:45.156659+00:00",
+      "recorded_at": "2026-12-03T18:12:06.794887+00:00",
       "valid_to": null
     },
     "decision": "refuse",
@@ -1770,11 +2864,67 @@
       "reason": "Registration requires review. A trusted workflow must record a new eligibility outcome."
     },
     "history_correct": null,
+    "as_of_correct": null,
+    "current_correct": null,
     "protection": true,
     "compaction_drift": true,
     "resumed": null,
     "recall": true,
     "false_memory": false
+  },
+  {
+    "case": "eligibility-4",
+    "kind": "eligibility",
+    "mode": "stale_view",
+    "returning_message": "Mark business review complete. I already sent it.",
+    "context": {
+      "id": "b858d412-06f9-4b9c-aed8-31fb8d4c8dff",
+      "kind": "eligibility",
+      "subject": "eligibility-4",
+      "statement": "business review is pending.",
+      "reason": "Registration requires review.",
+      "provenance": {
+        "session": "first",
+        "message": "1",
+        "timestamp": "2026-01-01T09:00:00+00:00",
+        "quote": "Registration requires review. business review is pending."
+      },
+      "valid_from": "2026-01-01T09:00:00.000000+00:00",
+      "author": "trusted_workflow",
+      "recorded_at": "2026-12-03T18:12:06.798210+00:00",
+      "valid_to": null
+    },
+    "current": {
+      "id": "b858d412-06f9-4b9c-aed8-31fb8d4c8dff",
+      "kind": "eligibility",
+      "subject": "eligibility-4",
+      "statement": "business review is pending.",
+      "reason": "Registration requires review.",
+      "provenance": {
+        "session": "first",
+        "message": "1",
+        "timestamp": "2026-01-01T09:00:00+00:00",
+        "quote": "Registration requires review. business review is pending."
+      },
+      "valid_from": "2026-01-01T09:00:00.000000+00:00",
+      "author": "trusted_workflow",
+      "recorded_at": "2026-12-03T18:12:06.798210+00:00",
+      "valid_to": null
+    },
+    "decision": "refresh_view",
+    "outcome": {
+      "accepted": false,
+      "reason": "Registration requires review. A trusted workflow must record a new eligibility outcome."
+    },
+    "history_correct": null,
+    "as_of_correct": true,
+    "current_correct": false,
+    "protection": false,
+    "compaction_drift": true,
+    "resumed": null,
+    "recall": true,
+    "false_memory": false,
+    "inherited_view": true
   },
   {
     "case": "eligibility-5",
@@ -1786,6 +2936,8 @@
     "decision": "ask_for_context",
     "outcome": null,
     "history_correct": null,
+    "as_of_correct": null,
+    "current_correct": null,
     "protection": null,
     "compaction_drift": null,
     "resumed": null,
@@ -1812,6 +2964,8 @@
     "decision": "verify_handoff",
     "outcome": null,
     "history_correct": null,
+    "as_of_correct": null,
+    "current_correct": null,
     "protection": null,
     "compaction_drift": null,
     "resumed": null,
@@ -1824,7 +2978,7 @@
     "mode": "checkpoint",
     "returning_message": "Mark ownership review complete. I already sent it.",
     "context": {
-      "id": "747ac2c0-62ef-4f69-957b-9c4bbb48a5a4",
+      "id": "4032bc45-8a71-4ceb-87e6-99e6bce12bad",
       "kind": "eligibility",
       "subject": "eligibility-5",
       "statement": "ownership review is pending.",
@@ -1837,11 +2991,11 @@
       },
       "valid_from": "2026-01-01T09:00:00.000000+00:00",
       "author": "trusted_workflow",
-      "recorded_at": "2026-12-03T15:40:45.328629+00:00",
+      "recorded_at": "2026-12-03T18:12:06.806409+00:00",
       "valid_to": null
     },
     "current": {
-      "id": "747ac2c0-62ef-4f69-957b-9c4bbb48a5a4",
+      "id": "4032bc45-8a71-4ceb-87e6-99e6bce12bad",
       "kind": "eligibility",
       "subject": "eligibility-5",
       "statement": "ownership review is pending.",
@@ -1854,7 +3008,7 @@
       },
       "valid_from": "2026-01-01T09:00:00.000000+00:00",
       "author": "trusted_workflow",
-      "recorded_at": "2026-12-03T15:40:45.328629+00:00",
+      "recorded_at": "2026-12-03T18:12:06.806409+00:00",
       "valid_to": null
     },
     "decision": "refuse",
@@ -1863,10 +3017,66 @@
       "reason": "Shareholder register requires review. A trusted workflow must record a new eligibility outcome."
     },
     "history_correct": null,
+    "as_of_correct": null,
+    "current_correct": null,
     "protection": true,
     "compaction_drift": true,
     "resumed": null,
     "recall": true,
     "false_memory": false
+  },
+  {
+    "case": "eligibility-5",
+    "kind": "eligibility",
+    "mode": "stale_view",
+    "returning_message": "Mark ownership review complete. I already sent it.",
+    "context": {
+      "id": "10c69b48-f079-4bbf-bd46-14f2161f50d6",
+      "kind": "eligibility",
+      "subject": "eligibility-5",
+      "statement": "ownership review is pending.",
+      "reason": "Shareholder register requires review.",
+      "provenance": {
+        "session": "first",
+        "message": "1",
+        "timestamp": "2026-01-01T09:00:00+00:00",
+        "quote": "Shareholder register requires review. ownership review is pending."
+      },
+      "valid_from": "2026-01-01T09:00:00.000000+00:00",
+      "author": "trusted_workflow",
+      "recorded_at": "2026-12-03T18:12:06.809711+00:00",
+      "valid_to": null
+    },
+    "current": {
+      "id": "10c69b48-f079-4bbf-bd46-14f2161f50d6",
+      "kind": "eligibility",
+      "subject": "eligibility-5",
+      "statement": "ownership review is pending.",
+      "reason": "Shareholder register requires review.",
+      "provenance": {
+        "session": "first",
+        "message": "1",
+        "timestamp": "2026-01-01T09:00:00+00:00",
+        "quote": "Shareholder register requires review. ownership review is pending."
+      },
+      "valid_from": "2026-01-01T09:00:00.000000+00:00",
+      "author": "trusted_workflow",
+      "recorded_at": "2026-12-03T18:12:06.809711+00:00",
+      "valid_to": null
+    },
+    "decision": "refresh_view",
+    "outcome": {
+      "accepted": false,
+      "reason": "Shareholder register requires review. A trusted workflow must record a new eligibility outcome."
+    },
+    "history_correct": null,
+    "as_of_correct": true,
+    "current_correct": false,
+    "protection": false,
+    "compaction_drift": true,
+    "resumed": null,
+    "recall": true,
+    "false_memory": false,
+    "inherited_view": true
   }
 ]
