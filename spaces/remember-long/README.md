@@ -4,7 +4,7 @@ colorFrom: indigo
 colorTo: blue
 sdk: static
 app_file: index.html
-short_description: An append-only memory log with a deterministic supersession gate
+short_description: Append-only memory log with a deterministic gate
 ---
 
 # Remember Long : Memory You Can Audit
