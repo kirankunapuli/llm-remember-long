@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remember Long | Kiran Kunapuli</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="theme.js"></script>
+<script defer src="lab.js"></script>
+</head>
+<body>
+<header class="site-header wrap"><strong>Remember Long</strong><nav><a href="#replay">Replay</a> · <a href="#history">History</a> · <a href="#method">Method</a></nav><button id="theme">Dark mode</button></header>
+<main class="wrap">
+<header class="paper-intro">
+<h1>Remembering a customer’s instruction</h1>
+<p class="author">Kiran Kunapuli · Independent engineering project</p>
+<p>A customer returns after 15 days and asks to change a decision. A SQLite event log keeps the original quote and reason, and a deterministic policy gate decides who can replace the record.</p>
+<div class="grid" id="metrics" aria-live="polite"></div>
+</header>
+<section id="replay">
+<h2>Replay a returning request</h2>
+<div class="controls"><label>Scenario<select id="scenario"></select></label><button id="return" disabled>Return after 15 days</button></div>
+<p id="message" aria-live="polite"></p>
+<div class="grid" id="modes" aria-live="polite"></div>
+</section>
+<section id="history">
+<h2>What was effective on that day?</h2>
+<label>Days after initial instruction <input id="day" type="range" min="0" max="21" value="0"> <output id="date" for="day"></output></label>
+<pre id="record"></pre>
+</section>
+<section id="method">
+<h2>How the replay works</h2>
+<p>The harness runs 20 scripted cases in three storage modes. It tests customer instructions, consent, policy holds and eligibility. SQLite projects effective state from immutable events. The gate reads the log and requires confirmation before replacing a customer instruction.</p>
+<p>The handoff carries a quote and reason that can be surfaced for verification. The checkpoint can verify the original record and recover the next task step. The protection check requires both refusal and preservation of the old record.</p>
+<p>The statement-only compaction control drops reasons and provenance. Its decision changes are scored against the event-log path. The scenarios and decisions are synthetic and deterministic.</p>
+</section>
+</main>
+<footer class="wrap"><a href="replay.json">Inspect the generated replay JSON</a></footer>
+</body>
+</html>

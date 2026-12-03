@@ -2,7 +2,7 @@
 
 Third project in a series where I learn by building. [Think Small](https://github.com/kirankunapuli/llm-think-small) taught a small model to work through a problem before answering. This one asks what an assistant has to keep so a customer can come back ten days later and still be served correctly.
 
-**Status: design.** Nothing built or measured yet. This README is the experiment I intend to run.
+**Status: working prototype.** The deterministic replay, SQLite event log, local stdio MCP server and private static Space are available. The replay does not use an LLM.
 
 **Written December 2026.** The domain: a digital assistant for a bank, a lending fintech, or an ecommerce marketplace, where the thing you forgot is a customer instruction and forgetting it is not merely inconvenient.
 
@@ -185,13 +185,53 @@ Building on the framework first inverts the lesson. You learn an API, and the co
 
 ## The Space
 
-Public, at the end. No GPU needed, which is the point — the claim is about bookkeeping, not model quality.
+The first Space is private. The scripted replay runs on CPU.
 
 - One page: the scenario on the left, three columns on the right — **no memory**, **client handoff**, **checkpoint**. Press *two weeks later* and watch each column answer the contradicting message.
 - Under each answer, the exact rows it used — or the empty space where the rows would have been. The empty column is the most instructive thing on the page.
-- A second panel replaying the return against the policy-hold and consent cases, where the correct answer in all three columns is to refuse. Protecting is shown as a different axis from remembering.
+- The scenario selector includes policy holds, eligibility, and consent. A verified consent change appends a new record. Customer requests to replace holds or eligibility are blocked by the gate.
 - An `as_of` slider: drag back to the day before the reschedule and watch the record change shape. That is the part a summary cannot do.
 - Built from the same fixture JSON the tests use, so the page cannot drift from the results.
+
+## Run and inspect
+
+```bash
+python3 -m unittest -v
+python3 benchmark.py > spaces/remember-long/replay.json
+python3 -m http.server 8000 --bind 127.0.0.1 --directory spaces/remember-long
+```
+
+Open `http://localhost:8000`. Pick a case, return after 15 days, and compare the three
+columns. Drag the date slider across day 15 to inspect the recorded replacement. Each
+card reads the same JSON the replay generates.
+
+The fixture runs 60 returns across 20 cases. The checkpoint cites 20 original records,
+preserves the history of 10 valid changes and blocks 10 protected replacements. The
+statement-only compaction control drops the reason and provenance and changes all 20
+checkpoint decisions in this scripted comparison.
+
+For local MCP use, install `requirements.txt` in a virtual environment and run
+`python server.py` over stdio with `MEMORY_DB` set to your fixture database path.
+The server exposes four tools. An instruction-change request returns the exact staged
+proposal and its ID. A local operator reviews and approves it with
+`python approve.py PROPOSAL_ID` using the same database. Approval rechecks that the
+original record is still active and applying it twice returns the same outcome.
+This is a single-operator prototype. Trusted ingestion for holds and eligibility, and
+an authenticated integration for customer confirmation, belong to the enclosing workflow.
+
+### Private Hugging Face Space
+
+[Open Remember Long](https://huggingface.co/spaces/kirankunapuli/remember-long).
+The Space serves `index.html`, CSS, browser JavaScript and the generated replay JSON.
+The front matter in its `README.md` selects the static SDK. Publish updates after generating
+the JSON locally with an authenticated Hugging Face CLI.
+
+```bash
+hf upload kirankunapuli/remember-long spaces/remember-long . --repo-type space
+```
+
+For a new deployment, create the Space with the Static HTML SDK and Private visibility
+before uploading. Open the Space's Files tab to see each deployed file.
 
 ## Roadmap
 
